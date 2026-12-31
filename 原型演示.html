@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>SciWrite · 科普审校台｜离线演示</title>
+<style>
+:root{--paper:#f5f6f3;--ink:#182f31;--grey:#536968;--line:#dfe6e2;--green:#006a57;--muted:#edf4f0;--dark:#113e39;--border:#dbe4df;--red:#af3829;--amber:#8f5308;--blue:#395e99}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button,label{cursor:pointer}button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.5;border-radius:9px;color:inherit;padding:8px 13px;font-size:14px;background:none;transition:background .14s,box-shadow .14s}
+button:hover{background:#eff4f1}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #359b89;outline-offset:3px}button:disabled{cursor:default;opacity:.58}
+button.primary{color:white;background:var(--green);font-weight:600;padding:10px 16px}
+button.primary:hover{background:#06594b}button.outline{box-shadow:inset 0 0 0 1px #cddbd6;background:#fff}button.outline:hover{background:#f3f9f6}
+svg{display:block;flex:none}h1,h2,h3,p{margin:0}strong,b{font-weight:650}small{font-size:13px}h2{font-size:18px;line-height:1.45}
+.wrap{width:min(1160px,92%);margin:auto}.flex,.between,.line,.controls{display:flex;align-items:center;gap:10px}.line,.between{justify-content:space-between}.controls,.line{flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);background:#fff}.bar{min-height:66px;justify-content:space-between}
+.brand{font-size:23px;font-weight:700;letter-spacing:-.8px;line-height:1}
+.brand span{display:flex;align-items:center;gap:8px}.brand small{font-size:14px;font-weight:500;letter-spacing:0;padding:2px 0 2px 15px;margin-left:6px;border-left:1px solid #d7dfda;color:#536563}
+.offline{font-size:13px;color:var(--green);background:#eaf6f0;padding:5px 11px;border-radius:16px;gap:6px}.reset{font-size:13px;padding:7px 5px;color:var(--grey);margin-left:8px}
+.intro{padding:26px 0 21px;gap:20px;position:relative}
+.eyebrow{color:var(--green);font-size:13px;font-weight:600;margin-bottom:6px;letter-spacing:.06em;gap:8px}
+h1{font-size:clamp(26px,2.6vw,36px);font-weight:710;line-height:1.35;letter-spacing:-.7px}
+.intro p{margin-top:9px;color:var(--grey);font-size:14px}
+.art{width:234px;flex:none;margin-right:26px}
+.layout{display:grid;grid-template-columns:1.16fr 1fr;gap:20px;align-items:start}
+.card{border:1px solid var(--border);border-radius:17px;box-shadow:0 3px 6px #19302804;overflow:hidden;background:white;min-width:0}
+.cardhead{padding:18px 22px;border-bottom:1px solid #e7ede9}.cardhead h2{font-size:17px}.cardhead .text{font-size:13px;color:var(--green);font-weight:600;padding:4px 0 4px 6px}
+.dim{color:var(--grey);font-weight:400}
+.counter{font-size:13px;font-weight:600;color:#576e66;background:#eff3f0;padding:2px 9px;border-radius:6px}
+.counter.passed{color:var(--green);background:#ddf5ec}
+.legend{display:flex;align-items:center;gap:7px 15px;flex-wrap:wrap;margin:13px 21px 0;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px;color:var(--grey)}
+.legend span:before{content:'';display:inline-block;height:8px;width:8px;border-radius:50%;background:var(--tone)}
+.ok{--tone:var(--green);--fill:#e5f5ee}.bad{--tone:var(--red);--fill:#ffefea}.weak{--tone:var(--amber);--fill:#fff3d8}.pending{--tone:var(--blue);--fill:#eaf1fd}.lost{--tone:#774394;--fill:#f2e9fb}
+.list{padding:12px 12px 14px;display:grid;gap:4px}
+.item{width:100%;display:block;text-align:left;padding:12px 15px 13px;position:relative;border:1px solid transparent;border-radius:11px}
+.item:not(.chosen):hover{background:#f6f8f6}.item:not(.chosen)+.item:not(.chosen):before{content:'';position:absolute;top:-3px;left:15px;right:15px;height:1px;background:#edf0ec}
+.item.chosen{background:#f1f8f5;border-color:#75ad9c;box-shadow:inset 3px 0 #178570}
+.num{font:600 12px/1.4 'Cascadia Mono',Consolas,monospace;color:#657773;letter-spacing:.03em}
+.pill{border-radius:6px;display:inline-flex;align-items:center;padding:3px 8px;font-weight:600;font-size:12px;color:var(--tone);background:var(--fill);gap:5px;white-space:nowrap}
+.item em{color:#58716b;font-size:12px;font-style:normal}.item .sentence{display:block;font-size:16px;line-height:1.7;margin:6px 0 0;text-wrap:pretty}.item .jump{color:#788e89;gap:4px;font-size:12px}
+.item.chosen .jump{color:var(--green);font-weight:600}
+.statusbar{background:#fafcfb;padding:16px 21px;border-top:1px solid var(--line)}
+.statusbar b{display:block;font-size:15px}.statusbar small{color:var(--grey);display:block;margin-top:2px}
+.statusbar button{flex:none}
+.proof{padding:17px 22px 19px}.title{display:flex;align-items:center;gap:9px}.flag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--grey)}
+.reason{margin-bottom:16px;line-height:1.75;min-height:3.5em}
+.source{background:#f6f8f6;border:1px solid #e2e9e4;border-radius:11px;padding:15px 17px 13px}
+.source h3{font-size:15px;font-weight:650}.source small{font-size:12px;color:#617570}
+.data{margin:13px 0 12px;display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:62px 1fr 50px;gap:12px;align-items:center;font-size:13px}
+.track{background:#e5ece8;height:12px;border-radius:4px;overflow:hidden}
+.track i{background:#88b7ac;display:block;height:100%;border-radius:4px}.barrow:last-child i{background:#14725d}
+.watt{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.formula{padding-top:10px;border-top:1px dashed #c9d8d0;font-size:14px;font-weight:600;color:#165c50;line-height:1.6}
+.source p{font-size:14px;line-height:1.7;margin:7px 0 10px}.context{font-size:12px;line-height:1.7;color:#536b64;margin-top:7px}
+.rewrite{margin-top:16px;border-left:3px solid #62a792;padding-left:13px}.rewrite h3{color:var(--green);font-size:13px;font-weight:600}.rewrite p{margin-top:5px;font-size:15px}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}
+.actions button{padding:8px 12px}.actions .primary{padding:9px 15px}
+.foot{margin:17px auto 26px;color:var(--grey);font-size:13px;gap:13px;align-items:center}.foot p{flex:1}
+.test{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:#294941;font-size:13px;white-space:nowrap}
+.test input{appearance:none;cursor:pointer;margin:0;width:31px;height:18px;background:#b9c7c3;border-radius:14px;position:relative}.test input:checked{background:var(--green)}.test input:before{content:'';display:block;width:12px;height:12px;position:absolute;top:3px;left:3px;background:white;border-radius:50%}.test input:checked:before{left:16px}
+table{width:100%;text-align:left;font-size:13px;border-collapse:collapse;margin:9px 0}
+td,th{padding:6px 2px;border-bottom:1px solid var(--line)}th{font-weight:550}td:last-child,th:last-child{text-align:right}
+dialog{width:min(850px,94%);padding:0;background:#fff;color:var(--ink);border:none;border-radius:17px;max-height:88vh;box-shadow:0 16px 65px #0f282332}
+dialog::backdrop{background:#10292467}dialog .inside{padding:18px 22px 24px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.copy{border-radius:10px;background:#f6f7f6;padding:18px}.copy.new{background:#eff8f4}.copy h3{font-size:16px}.copy p{font-size:15px;margin-top:12px}.copy p.changed{color:var(--green);font-weight:550}.subtle{font-size:13px;color:var(--grey);margin:0 0 15px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(min-width:1031px) and (max-height:800px){
+ .bar{min-height:54px}.intro{padding:14px 0}.art{width:165px}.intro p{margin-top:5px}
+ .eyebrow{margin-bottom:3px}h1{font-size:29px}.cardhead{padding:12px 20px}
+ .legend{margin-top:10px}.list{padding:7px 11px 10px;gap:2px}.item{padding:9px 13px}
+ .item .sentence{font-size:15px;margin-top:4px}.statusbar{padding:11px 18px}
+ .proof{padding:13px 18px}.reason{margin-bottom:10px;min-height:0}.source{padding:12px 14px}
+ .data{margin:9px 0;gap:5px}.formula{padding-top:8px}.rewrite{margin-top:12px}.actions{margin-top:13px}
+ .foot{margin:10px auto 16px}
+}
+@media(max-width:1030px){
+ .wrap{width:94%}.layout{gap:13px;grid-template-columns:1.03fr 1fr}.item .sentence{font-size:15px}.proof,.cardhead,.statusbar{padding:16px}.art{width:175px;margin:0}.statusbar{flex-wrap:wrap}.intro{padding:22px 0}.actions{gap:5px}
+}
+@media(max-width:790px){
+ .layout,.columns{grid-template-columns:1fr}.wrap{width:92%}.bar{min-height:58px}.brand{font-size:20px}.brand small,.art{display:none}.reset{margin-left:0}.offline{font-size:12px;padding:4px 8px}.intro{padding:19px 0 17px}.intro p{font-size:13px}.item{padding:10px 12px}.item .sentence{line-height:1.6}.list{padding:8px}.legend{margin:12px 14px 4px;gap:6px 12px}.foot{display:flex;flex-direction:column-reverse;align-items:flex-start}.statusbar{gap:12px}.source{padding:14px}.card{scroll-margin:12px}.statusbar small{font-size:12px}
+}
+@media(max-width:420px){.statusbar button{width:100%}.bar .flex{gap:6px}.cardhead{gap:5px;flex-wrap:wrap}.item em{display:none}.barrow{gap:8px}.copy{padding:13px}.title{gap:6px}.brand svg{width:27px}.item .jump{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar flex">
+ <div class="brand flex"><span><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006a57"/><path d="M9 10H24L28 14H14L9 10ZM27 25H12L8 21H22L27 25Z" fill="#fff"/><path d="M9 18H22L27 14H14Z" fill="#9be0c0"/></svg>SciWrite</span><small>科普审校台</small></div>
+ <div class="controls"><span class="offline flex"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2 3 5v5q1 5 7 8 6-3 7-8V5Z"/><path d="m7 10 2 2 4-5"/></svg>离线演示</span><button id="reset" class="reset"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3v6h6M3 9a7 7 0 1 1 1.5 6"/></svg>重置</button></div>
+</div></header>
+<main class="wrap">
+ <section class="intro between">
+  <div><div class="eyebrow flex">校园科普　/　数字生活</div>
+  <h1>深色模式能让手机续航翻倍吗？</h1>
+  <p>选中一句话，对照原始记录。修改后重新核查，看看证据能支持哪些结论。</p></div>
+  <svg class="art" viewBox="0 0 248 126" aria-hidden="true" fill="none">
+   <ellipse cx="124" cy="65" rx="118" ry="35" transform="rotate(-11 124 65)" stroke="#a5bfb3" stroke-dasharray="3 5"/>
+   <circle cx="39" cy="57" r="5" fill="#d5a54a"/><circle cx="212" cy="77" r="4" fill="#488d7d"/>
+   <g transform="rotate(-13 93 64)"><rect x="60" y="15" width="64" height="100" rx="12" fill="#d8e7df"/><rect x="60" y="10" width="64" height="100" rx="12" fill="#fffdf5" stroke="#43776a" stroke-width="2"/><path d="M85 17h13M87 104h10" stroke="#43776a" stroke-width="2" stroke-linecap="round"/><circle cx="92" cy="49" r="11" fill="#e5ab45"/><path d="M92 31v4m0 28v4m18-18h-4m-28 0h-4m5-13 3 3m20 20 3 3M79 62l3-3m20-20 3-3" stroke="#e5ab45" stroke-width="2" stroke-linecap="round"/><path d="M74 80h36M74 87h25" stroke="#acbeb6" stroke-width="3.5" stroke-linecap="round"/></g>
+   <g transform="rotate(13 152 64)"><rect x="120" y="15" width="64" height="100" rx="12" fill="#c6d8d0"/><rect x="120" y="10" width="64" height="100" rx="12" fill="#133f3a" stroke="#133f3a" stroke-width="2"/><path d="M145 17h13M147 104h10" stroke="#789f91" stroke-width="2" stroke-linecap="round"/><path d="M153 36a14 14 0 1 0 14 19 15 15 0 0 1-14-19" fill="#b5efd2"/><path d="M165 34v10m-5-5h10m-40-6v6m-3-3h6" stroke="#e8f4de" stroke-width="2" stroke-linecap="round"/><path d="M134 80h36M134 87h25" stroke="#68978a" stroke-width="3.5" stroke-linecap="round"/></g>
+  </svg>
+ </section>
+ <div class="layout">
+  <section class="card" id="manuscript" aria-labelledby="leftTitle">
+   <div class="cardhead between"><div class="title"><h2 id="leftTitle">逐句核查</h2><span class="counter" id="phase">初稿</span></div>
+   <button class="text" id="compare">对照稿件 <span aria-hidden="true">↗</span></button></div>
+   <div id="legend" class="legend"></div>
+   <div class="list" id="claims"></div>
+   <div class="statusbar between"><div id="summary"></div><button id="check" class="primary">重新核查 <span aria-hidden="true">→</span></button></div>
+  </section>
+  <section class="card" id="detail" aria-labelledby="rightTitle"></section>
+ </div>
+ <div class="foot between"><p>本页使用虚构读数、固定稿件和本机规则演示核查流程。未调用大模型，数据仅用于教学。</p>
+ <label class="test"><input type="checkbox" id="sourceB" checked>提供样屏 B 记录</label></div>
+ <div id="announcement" class="sr" role="status" aria-live="polite"></div>
+</main>
+<dialog id="versions" aria-labelledby="dialogHeading">
+ <div class="cardhead between"><h2 id="dialogHeading">稿件对照</h2><button class="outline" id="close">关闭</button></div><div class="inside" id="copies"></div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// 只对这四条预设陈述做结构化比较。没有对任意文本进行语义推断。
+const readings={A:[4,2],B:[3,2.7]};
+const pct=key=>Math.round(1000*(readings[key][0]-readings[key][1])/readings[key][0])/10;
+const records=[
+ {tag:'样屏 A',needs:['A'],original:'在本次测试中，样屏 A 切换到深色模式后，屏幕平均功率降低了 50%。',number:50},
+ {tag:'样屏 B',needs:['B'],original:'样屏 B 的屏幕平均功率也降低了 50%。',number:50,
+  revise:()=>`样屏 B 的屏幕平均功率从 3.0 W 降至 2.7 W，降低了 ${pct('B')}%。`},
+ {tag:'适用范围',needs:['A','B'],original:'任何屏幕切换到深色模式后，平均功率都会下降。',
+  revise:()=>'在本次测试条件下，两块样屏的平均功率都下降了，降幅并不相同。'},
+ {tag:'测量指标',needs:['M'],original:'因此，使用样屏 A 的手机，续航时间能翻一倍。',
+  revise:()=>'本次测试只测了屏幕功率，没有测量整机续航，无法据此判断手机能多用多久。'}
+];
+const labels={ok:'有依据',bad:'与证据矛盾',weak:'证据不足',lost:'来源不可用',pending:'待复核'};
+const key=i=>String(i+1).padStart(2,'0');
+let selected=1,changes=[],dirty=[],round=0;
+const available=i=>$('sourceB').checked||!records[i].needs.includes('B');
+const sentence=i=>changes[i]?records[i].revise():records[i].original;
+function verdict(i){
+ if(!available(i))return 'lost';
+ if(dirty[i])return 'pending';
+ const row=records[i];
+ if(i<2){
+  const sensor=row.needs[0];
+  const stated=changes[i]?pct(sensor):row.number;
+  return stated===pct(sensor)?'ok':'bad'
+ }
+ if(!changes[i])return 'weak';
+ if(i===2&&!(pct('A')>0&&pct('B')>0&&pct('A')!==pct('B')))return 'bad';
+ return 'ok'
+}
+const statuses=()=>records.map((r,i)=>verdict(i));
+const unresolved=()=>statuses().filter(s=>s!=='ok').length;
+const pill=s=>`<span class="pill ${s}">${labels[s]}</span>`;
+const announce=text=>$('announcement').textContent=text;
+const mobile=()=>matchMedia('(max-width:790px)').matches;
+function navigate(target){if(mobile())$(target).scrollIntoView({block:'start'})}
+function select(i,fromList=false){
+ selected=i;render();
+ if(fromList){
+  $('row'+i).focus({preventScroll:true});
+  if(mobile()){$('rightTitle').focus({preventScroll:true});navigate('detail')}
+ }
+}
+function render(){
+ const states=statuses();
+ const passed=!unresolved();
+ const nPending=states.filter(s=>s==='pending').length;
+ $('phase').className='counter'+(passed?' passed':'');
+ $('phase').textContent=passed?'核查通过':states.includes('lost')?'缺少记录':nPending?'待复核':round?'复核 '+round+' 次':'初稿';
+ $('legend').innerHTML=Object.entries(labels).map(([s,label])=>{
+  const n=states.filter(x=>x===s).length;
+  return n?`<span class="${s}">${label} <b>${n}</b></span>`:''
+ }).join('');
+ $('claims').innerHTML=records.map((r,i)=>`<button id="row${i}" class="item ${i===selected?'chosen':''}" aria-pressed="${i===selected}" data-i="${i}">
+  <span class="between"><span class="flex"><span class="num">${key(i)}</span>${pill(states[i])}<em>${r.tag}</em></span>
+  <span class="jump flex">${changes[i]?'已修订':i===selected?'查看中':'查依据'} <span aria-hidden="true">›</span></span></span>
+  <span class="sentence">${sentence(i)}</span></button>`).join('');
+ let hint=states.includes('lost')?'恢复缺失记录后再复核。':nPending?'文字或依据有变化，请重新核查。':passed?'仅表示当前稿符合这组虚构记录。':'逐条查看依据，选择是否修改。';
+ $('summary').innerHTML=`<b>${passed?'4 条陈述均有依据':'还有 '+unresolved()+' 条待处理'}</b><small>${hint}</small>`;
+ renderDetail();
+}
+function evidence(i){
+ if(!available(i))return `<div class="source"><h3>缺少记录 B</h3><p>当前无法查阅样屏 B 的读数。原稿和修改记录仍保留，判断已失效。</p><div class="formula">打开下方“提供样屏 B 记录”，再点“重新核查”。</div></div>`;
+ const k=records[i].needs[0];
+ let title,body,note='同一页面 · 亮度设为 60% · 每种模式测量 60 秒';
+ if(i<2){
+  const [light,dark]=readings[k];
+  title='记录 '+k+'　屏幕平均功率';
+  body=`<div class="data">${[light,dark].map((v,j)=>`<div class="barrow"><span>${j?'深色':'浅色'}模式</span><div class="track"><i style="width:${v*25}%"></i></div><b class="watt">${v.toFixed(1)} W</b></div>`).join('')}</div>
+  <div class="formula">（${light.toFixed(1)} − ${dark.toFixed(1)}）÷ ${light.toFixed(1)} × 100% = ${pct(k)}%</div>`
+ }else if(i===2){
+  title='记录 A、B　样本范围';
+  body=`<table><thead><tr><th>样屏</th><th>浅色</th><th>深色</th><th>降幅</th></tr></thead>
+  <tbody>${Object.entries(readings).map(([name,values])=>`<tr><td>${name}</td><td>${values[0].toFixed(1)} W</td><td>${values[1].toFixed(1)} W</td><td>${pct(name)}%</td></tr>`).join('')}</tbody></table>`
+ }else{
+  title='记录 M　测试说明';
+  body='<p>两块样屏都显示同一页内容，亮度设为 60%。每种模式测量 60 秒，只记录屏幕平均功率，没有整机续航测量。</p><div class="formula">已测量　屏幕平均功率（W）</div>';
+  note='未测量　整机续航时间（小时）'
+ }
+ return `<div class="source"><div class="line"><h3>${title}</h3><small>虚构样例</small></div>${body}<div class="context">${note}</div></div>`
+}
+function explanation(i,s){
+ if(s==='lost')return '这条陈述依赖样屏 B 的原始记录。缺少这份记录，暂时无法确认结论，也不能判定原句一定错误。';
+ if(s==='pending')return '文字或所依赖的记录已改变。请核对下面的依据，点击“重新核查”更新本轮判断。';
+ if(i===0)return '样屏 A 的屏幕平均功率从 4.0 W 降到 2.0 W。按浅色模式的读数计算，原句中的 50% 与记录相符。';
+ if(i===1)return s==='ok'?'修订稿使用了样屏 B 自己的读数，降幅与复算结果一致。':'初稿把样屏 A 的降幅套在了样屏 B 上。按 B 的两次读数计算，降幅为 10%，与原句的 50% 不符。';
+ if(i===2)return s==='ok'?'修订稿将结论限定在本次测试中的两块样屏，分别对应两份读数。':'“任何屏幕”涵盖的范围超过了实验样本。记录只涉及两块样屏，无法据此推断其他设备。';
+ return s==='ok'?'修订稿交代了这次测量的局限，没有再给出未经测量的续航倍数。':'屏幕平均功率和整机续航是两个指标。测试没有记录手机能用多久，无法推出“续航翻倍”。'
+}
+function renderDetail(){
+ const i=selected,r=records[i],s=verdict(i);
+ const canFix=available(i)&&r.revise&&!changes[i]&&s!=='pending';
+ let suggestion=changes[i]?`<div class="rewrite"><h3>修订前</h3><p>${r.original}</p></div>`:canFix?`<div class="rewrite"><h3>建议改写</h3><p>${r.revise()}</p></div>`:
+ s==='ok'?'<div class="rewrite"><h3>处理建议</h3><p>保留原句和本次测试的限定条件。</p></div>':'';
+ const controls=`${changes[i]?'<button class="outline" id="undo">撤回修改</button>':''}${canFix?'<button id="apply" class="primary">采纳修改</button>':''}${s==='pending'?'<button class="primary" id="recheck">重新核查</button>':''}${s!=='pending'&&!canFix?'<button id="next" class="outline">查看下一条 →</button>':''}`;
+ $('detail').innerHTML=`<div class="cardhead between"><h2 id="rightTitle" tabindex="-1">核查依据 <span class="dim">· ${key(i)}</span></h2>${pill(s)}</div>
+ <div class="proof"><p class="reason">${explanation(i,s)}</p>${evidence(i)}${suggestion}
+ <div class="actions">${controls}</div></div>`
+}
+function review(){
+ round++;
+ dirty=records.map(()=>false);
+ const next=statuses().findIndex(s=>s!=='ok');
+ if(next!==-1)selected=next;
+ render();announce($('summary').textContent);navigate('manuscript')
+}
+function reset(){
+ selected=1;round=0;
+ changes=records.map(()=>false);dirty=changes.slice();
+ $('sourceB').checked=true;
+ render()
+}
+$('reset').onclick=()=>{reset();announce('已还原固定初稿和全部虚构记录。')};
+$('claims').onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i,true)};
+$('detail').onclick=e=>{
+ const a=e.target.closest('button')?.id;
+ if(a==='recheck'){review();return}
+ if(a==='next'){select((selected+1)%records.length);navigate('manuscript');return}
+ if(a!=='apply'&&a!=='undo')return;
+ const i=selected;
+ changes[i]=a==='apply';dirty[i]=true;
+ const next=statuses().findIndex(x=>x==='bad'||x==='weak');
+ if(a==='apply'&&next>=0)selected=next;
+ render();announce('第 '+key(i)+' 条已修改，等待复核。');
+ if(mobile())navigate('manuscript');
+ else ($('apply')||$('recheck')||$('check')).focus({preventScroll:true})
+};
+$('sourceB').onchange=()=>{
+ records.forEach((r,i)=>{if(r.needs.includes('B'))dirty[i]=true});
+ selected=1;render();announce('记录 B 的可用性改变。第 02、03 条需要重新核查。');navigate('manuscript')
+};
+$('check').onclick=review;
+$('compare').onclick=()=>{
+ const passed=unresolved()===0;
+ $('copies').innerHTML=`<p class="subtle">深色模式能让手机续航翻倍吗？　·　虚构教学样例，不作为实际设备性能依据。</p>
+ <div class="columns">${[false,true].map(now=>`<article class="copy ${now?'new':''}"><h3>${now?(passed?'当前稿 · 核查通过':'当前稿 · 仍有 '+unresolved()+' 条待处理'):'固定初稿'}</h3>
+ ${records.map((r,i)=>`<p class="${now&&changes[i]?'changed':''}">${now?sentence(i):r.original} <small class="dim">[${r.needs.join('、')}${available(i)?'':' · 缺 B'}]</small></p>`).join('')}</article>`).join('')}</div>
+ <p class="context">绿色文字标出修订处。A、B 为两块样屏的原始记录，M 为测试说明。本页不对外发布稿件。</p>`;
+ $('versions').showModal()
+};
+$('close').onclick=()=>$('versions').close();
+reset()
+</script>
+</body>
+</html>

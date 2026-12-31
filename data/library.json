@@ -1,0 +1,147 @@
+{
+  "oled": {
+    "title": "深色模式能让手机续航翻倍吗？",
+    "tags": [
+      "深色",
+      "OLED",
+      "手机",
+      "省电",
+      "电量",
+      "暗色",
+      "屏幕",
+      "续航"
+    ],
+    "publisher": "普渡大学 · 电气与计算机工程学院",
+    "title_en": "Dark mode may not save your phone’s battery life as much as you think, but there are a few silver linings",
+    "url": "https://engineering.purdue.edu/ECE/News/2021/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think-but-there-are-a-few-silver-linings",
+    "cards": [
+      [
+        "3%-9% power on average",
+        "30%-50% brightness",
+        "受测 OLED 手机在亮度 30% 至 50% 时，切换深色模式平均节省约 3% 至 9% 的电力。"
+      ],
+      [
+        "39%-47% battery power",
+        "100% brightness",
+        "受测手机在亮度 100% 时切换深色模式，平均节电约 39% 至 47%。"
+      ],
+      [
+        "60 seconds of activity",
+        "Pixel 4 and Pixel 5",
+        "研究覆盖四款手机，观察每款应用中 60 秒的活动，不能据此保证整机续航翻倍。"
+      ]
+    ],
+    "draft": [
+      "受测 OLED 手机在亮度 30% 至 50% 时，切换深色模式平均节电约 3% 至 9%。",
+      "亮度调至 100% 时，受测手机平均节电约 80% 至 90%。",
+      "因此每一部手机切换深色模式都能保证续航翻倍。"
+    ]
+  },
+  "mars": {
+    "title": "火星上的一天和一年有多长？",
+    "tags": [
+      "火星",
+      "火星日",
+      "火星年",
+      "Mars"
+    ],
+    "publisher": "NASA Science",
+    "title_en": "Mars: Facts",
+    "url": "https://science.nasa.gov/mars/facts/",
+    "cards": [
+      [
+        "one rotation every 24.6 hours",
+        "24.6 hours",
+        "火星自转一周约需 24.6 小时。"
+      ],
+      [
+        "668.6 sols",
+        "solar day",
+        "火星的一年约为 668.6 个火星太阳日。"
+      ],
+      [
+        "687 Earth days",
+        "668.6 sols",
+        "火星的一年相当于约 687 个地球日。"
+      ]
+    ],
+    "draft": [
+      "火星自转一周约需 24.6 小时。",
+      "火星的一年约有 687 个火星太阳日。",
+      "只凭一年的天数就可以确定火星适合人类长期居住。"
+    ]
+  },
+  "moon": {
+    "title": "为什么月球总以近乎同一面朝向地球？",
+    "tags": [
+      "月球",
+      "月亮",
+      "地月",
+      "月背",
+      "Moon"
+    ],
+    "publisher": "NASA Science",
+    "title_en": "Moon Facts",
+    "url": "https://science.nasa.gov/moon/facts/",
+    "cards": [
+      [
+        "384,400 kilometers",
+        "238,855 miles",
+        "地月平均距离约为 384400 千米。"
+      ],
+      [
+        "27 Earth days",
+        "a complete orbit",
+        "月球绕地球一周约需 27 个地球日。"
+      ],
+      [
+        "rotates or spins at that same rate",
+        "27 Earth days",
+        "月球的自转周期与绕地球公转周期相同，所以它总是以近乎同一面朝向地球。"
+      ]
+    ],
+    "draft": [
+      "地月平均距离约为 384400 千米。",
+      "月球绕地球一周只需要 7 个地球日。",
+      "只凭地月距离就能准确预测每天的天气。"
+    ]
+  },
+  "lab": {
+    "title": "样屏测试能说明手机续航吗？",
+    "tags": [
+      "样屏",
+      "演示"
+    ],
+    "publisher": "SciWrite 虚构实验 · 非实测",
+    "title_en": "两块样屏的功率对照",
+    "url": "",
+    "cards": [
+      [
+        "A：4.0 W → 2.0 W",
+        "A",
+        "本次测试中，样屏 A 从 4.0 W 降至 2.0 W，平均功率降低了 50%。"
+      ],
+      [
+        "B：3.0 W → 2.7 W",
+        "B",
+        "本次测试中，样屏 B 从 3.0 W 降至 2.7 W，平均功率降低了 10%。"
+      ],
+      [
+        "仅两块样屏，同一页面，亮度 60%，各测 60 秒",
+        "A+B",
+        "在本次设置下，两块样屏的平均功率都下降了。"
+      ],
+      [
+        "只测屏幕功率，未测整机续航",
+        "M",
+        "没有测量整机续航，不能依据屏幕功率断言续航翻倍。"
+      ]
+    ],
+    "draft": [
+      "本次测试中，样屏 A 从 4.0 W 降至 2.0 W，平均功率降低了 50%。",
+      "样屏 B 的平均功率也降低了 50%。",
+      "任何屏幕切换到深色模式后，功率都会下降。",
+      "样屏 A 所在手机的续航一定会翻倍。"
+    ]
+  }
+}

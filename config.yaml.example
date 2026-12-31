@@ -1,0 +1,22 @@
+# 复现实验的设置对照表。启动程序不自动加载 YAML。
+# 先执行 python src/main.py --temporary --port 0
+# 选择“对照实验”和“深色模式”，保持默认选项即可离线演示。
+server:
+  host: 127.0.0.1
+  port: 0
+  temporary: true
+task:
+  mode: study
+  key: oled
+  reader: 大学生
+  length: 150
+  limit: 2
+  live: false
+  online: false
+# 需要复测真实模型时，在网页勾选联网回读及千问处理，检查发送内容后再确认。
+# 可使用网页密码框、环境变量或 --key-file 指向项目外的文件。请勿在此文件填写密钥。
+provider:
+  model: Qwen/Qwen2.5-7B-Instruct
+  key_environment: SILICONFLOW_API_KEY
+  temperature: 0.1
+  max_tokens: 1250

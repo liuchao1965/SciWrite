@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>SciWrite · 科普写作工作室</title>
+<meta name="session" content="__SESSION__">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css"><script src="ui.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar flex"><div class="brand flex"><span><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006a57"/><path d="M9 10H24L28 14H14L9 10ZM27 25H12L8 21H22L27 25Z" fill="#fff"/><path d="M9 18H22L27 14H14Z" fill="#9be0c0"/></svg>SciWrite</span><small>科普写作工作室</small></div>
+<div class="controls"><button id="home">新建任务</button><button id="replay" class="outline">实测回放</button><span class="offline flex" id="state">本机处理</span></div></div></header>
+<main class="wrap" id="view"></main>
+<template id="illustration"><svg class="art" viewBox="0 0 248 126" aria-hidden="true" fill="none">
+   <ellipse cx="124" cy="65" rx="118" ry="35" transform="rotate(-11 124 65)" stroke="#a5bfb3" stroke-dasharray="3 5"/>
+   <circle cx="39" cy="57" r="5" fill="#d5a54a"/><circle cx="212" cy="77" r="4" fill="#488d7d"/>
+   <g transform="rotate(-13 93 64)"><rect x="60" y="15" width="64" height="100" rx="12" fill="#d8e7df"/><rect x="60" y="10" width="64" height="100" rx="12" fill="#fffdf5" stroke="#43776a" stroke-width="2"/><path d="M85 17h13M87 104h10" stroke="#43776a" stroke-width="2" stroke-linecap="round"/><circle cx="92" cy="49" r="11" fill="#e5ab45"/><path d="M92 31v4m0 28v4m18-18h-4m-28 0h-4m5-13 3 3m20 20 3 3M79 62l3-3m20-20 3-3" stroke="#e5ab45" stroke-width="2" stroke-linecap="round"/><path d="M74 80h36M74 87h25" stroke="#acbeb6" stroke-width="3.5" stroke-linecap="round"/></g>
+   <g transform="rotate(13 152 64)"><rect x="120" y="15" width="64" height="100" rx="12" fill="#c6d8d0"/><rect x="120" y="10" width="64" height="100" rx="12" fill="#133f3a" stroke="#133f3a" stroke-width="2"/><path d="M145 17h13M147 104h10" stroke="#789f91" stroke-width="2" stroke-linecap="round"/><path d="M153 36a14 14 0 1 0 14 19 15 15 0 0 1-14-19" fill="#b5efd2"/><path d="M165 34v10m-5-5h10m-40-6v6m-3-3h6" stroke="#e8f4de" stroke-width="2" stroke-linecap="round"/><path d="M134 80h36M134 87h25" stroke="#68978a" stroke-width="3.5" stroke-linecap="round"/></g>
+  </svg></template>
+<dialog id="dialog"></dialog><div id="error" role="alert" hidden></div>
+</body></html>
