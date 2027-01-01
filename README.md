@@ -141,4 +141,4 @@ python -B tests/check_prototype.py
 | [角色](./src/agents.py) / [流程](./src/studio.py) / [提示词](./src/prompts.py) | 证据传递、写作、判读和退修 |
 | [外部服务](./src/provider.py) / [检索](./src/tools.py) / [状态](./src/repository.py) | 模型请求、网页取证与 SQLite |
 
-本项目参考课程实验十五的角色分工与退修思路。代码在独立项目中实现，借助 Codex 编写与调试。受控案例中的准确性不能代表开放领域的事实核查能力。
+本项目参考课程实验十五的角色分工与退修思路。项目增加了资料筛选、引用核查和逐节采纳修改的功能。受控案例中的准确性不能代表开放领域的事实核查能力。
