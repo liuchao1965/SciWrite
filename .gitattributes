@@ -1,0 +1,6 @@
+# Keep the bytes checked by the experiment manifests on all platforms.
+src/** -text
+tests/** -text
+data/** -text
+requirements.txt -text
+evidence/three-topics/** -text

@@ -1,0 +1,305 @@
+{
+  "start": "2027-01-01T19:14:23",
+  "code_sha256": "96aeae0dfc2ead0ce8c8d844641f62f5cb7beba5c0f7600024cc93056c95f53e",
+  "python": "3.12.14",
+  "live": true,
+  "direct": true,
+  "model_calls": 0,
+  "rows": [
+    {
+      "question": "海水为什么是咸的？",
+      "english": "",
+      "alternate": "",
+      "at": "2027-01-01T19:14:25",
+      "seconds": 2.17,
+      "fetched": 2,
+      "kinds": {
+        "机构网页核对": 2
+      },
+      "components": {},
+      "cards": [
+        {
+          "publisher": "NOAA 美国国家海洋局",
+          "title": "海洋中的盐从哪里来",
+          "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+          "anchors": [
+            "rocks on land",
+            "slightly acidic",
+            "streams and rivers",
+            "used by organisms",
+            "hydrothermal fluids",
+            "iron, zinc, and copper",
+            "chloride and sodium"
+          ],
+          "brief": "海水之所以有咸味，是因为水中溶解了盐，陆地岩石是这些盐的主要来源。落在陆地上的雨水呈弱酸性，侵蚀岩石时会释放出离子。溪流和河流把这些离子带进海洋。一部分离子被海洋生物吸收，另一些则留在海水里，浓度随时间升高。海底也有物质交换。海水渗入海底裂缝，受热后与周围岩石发生反应。水可以从岩石中获得铁、锌和铜，再通过热液喷口把它们带回海洋。氯离子和钠离子是海水中最常见的两种离子。",
+          "kind": "机构网页核对",
+          "reason": "海水盐分来源 · 原文定位成功",
+          "id": 1
+        },
+        {
+          "publisher": "斯克里普斯海洋研究所",
+          "title": "海水的咸味和含盐量",
+          "url": "https://scripps.ucsd.edu/news/voyager-what-makes-ocean-salty-and-how-much-salt-ocean",
+          "anchors": [
+            "35 grams of salt",
+            "sodium chloride",
+            "from rivers",
+            "seabed",
+            "millions of years",
+            "dilute the ocean",
+            "evaporation",
+            "ocean currents"
+          ],
+          "brief": "海盐的主要成分是氯化钠，也含有镁、钙、钾等元素。河流、海床和深部喷口长期向海洋输送溶解的矿物质。海盐的积累经历了数百万年。与海洋已有的盐量相比，几十年甚至几百年间新增的盐量很少。例如，平均每千克海水约含 35 克溶解盐。但各处海水并非一样咸，大量降雨会稀释海水，蒸发则会使海水变得更咸。海冰融化或形成也能改变盐度，洋流还可以把盐度不同的水带到其他海域。",
+          "kind": "机构网页核对",
+          "reason": "海水盐分来源 · 原文定位成功",
+          "id": 2
+        }
+      ],
+      "log": [
+        [
+          "检索",
+          "本地资料库",
+          "匹配 0 条摘述"
+        ],
+        [
+          "策划",
+          "检索目标",
+          "海水盐分来源"
+        ],
+        [
+          "检索",
+          "NOAA 美国国家海洋局",
+          "定位 7 处原文线索，采用预编中文摘述"
+        ],
+        [
+          "检索",
+          "斯克里普斯海洋研究所",
+          "定位 8 处原文线索，采用预编中文摘述"
+        ],
+        [
+          "主编",
+          "结束检索",
+          "已有 2 个机构页面提供依据，不再发送检索词。"
+        ],
+        [
+          "检索",
+          "合并去重",
+          "共保留 2 条材料，本次联网取得 2 条"
+        ],
+        [
+          "检索",
+          "机构网页核对入选",
+          "2 条"
+        ],
+        [
+          "检索",
+          "OpenStax 教材节选入选",
+          "0 条"
+        ],
+        [
+          "检索",
+          "Crossref 摘要入选",
+          "0 条"
+        ]
+      ]
+    },
+    {
+      "question": "为什么会下雨打雷？",
+      "english": "",
+      "alternate": "",
+      "at": "2027-01-01T19:14:47",
+      "seconds": 21.67,
+      "fetched": 3,
+      "kinds": {
+        "机构网页核对": 3
+      },
+      "components": {
+        "雷声的产生": [
+          2,
+          3
+        ],
+        "降雨的形成": [
+          1
+        ]
+      },
+      "cards": [
+        {
+          "publisher": "NOAA 卫星与信息服务局",
+          "title": "云滴怎样留在空中，又怎样变成雨",
+          "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-makes-it-rain",
+          "anchors": [
+            "clouds are made of water droplets",
+            "droplets to grow",
+            "stay suspended in the cloud",
+            "updrafts within the cloud",
+            "fall to earth as rain"
+          ],
+          "brief": "云里有许多小水滴。云中的上升气流能帮助小水滴保持悬浮。当更多的水凝结到水滴上，水滴会长大。长到一定程度，即使有上升气流也无法让它们继续悬浮，水滴便会落下来，形成雨。",
+          "kind": "机构网页核对",
+          "reason": "打雷和下雨的原因 · 原文定位成功",
+          "id": 1
+        },
+        {
+          "publisher": "NOAA 美国国家强风暴实验室",
+          "title": "雷暴中为什么常有雷声和降雨",
+          "url": "https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/",
+          "anchors": [
+            "condenses and forms a cloud",
+            "when two ice particles collide",
+            "electric charges",
+            "sound waves we hear as thunder",
+            "little to no rain",
+            "heavy rain, frequent lightning"
+          ],
+          "brief": "雷暴中，湿空气上升，水汽冷却凝结成云。云向高处发展，冰粒相撞时会转移电荷。大量碰撞使电荷积累，可能引发闪电。闪电产生的声波传来，我们就听到了雷声。雷暴发展初期偶尔有闪电，雨却很少，甚至没有。到了成熟期，强降雨和频繁的闪电常一起出现。",
+          "kind": "机构网页核对",
+          "reason": "打雷和下雨的原因 · 原文定位成功",
+          "id": 2
+        },
+        {
+          "publisher": "NOAA 美国国家气象局",
+          "title": "雷声和空气的急剧膨胀",
+          "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/lightning_stuff/lightning2/thunder.html",
+          "anchors": [
+            "acoustic shock wave",
+            "heats the air",
+            "expands so rapidly",
+            "compresses the air",
+            "sound waves move faster"
+          ],
+          "brief": "闪电会迅速加热放电通道周围的空气。空气急剧膨胀，挤压前面的空气，形成冲击波，这正是雷声的来源。大气温度也会影响雷声的传播，例如声波在暖空气中比在冷空气中传播得快。",
+          "kind": "机构网页核对",
+          "reason": "打雷和下雨的原因 · 原文定位成功",
+          "id": 3
+        }
+      ],
+      "log": [
+        [
+          "检索",
+          "本地资料库",
+          "匹配 0 条摘述"
+        ],
+        [
+          "策划",
+          "检索目标",
+          "打雷和下雨的原因"
+        ],
+        [
+          "检索",
+          "NOAA 美国国家气象局",
+          "网页不可用，跳过"
+        ],
+        [
+          "检索",
+          "NOAA 卫星与信息服务局",
+          "定位 5 处原文线索，采用预编中文摘述"
+        ],
+        [
+          "检索",
+          "NOAA 美国国家强风暴实验室",
+          "定位 6 处原文线索，采用预编中文摘述"
+        ],
+        [
+          "检索",
+          "NOAA 美国国家气象局",
+          "定位 5 处原文线索，采用预编中文摘述"
+        ],
+        [
+          "主编",
+          "结束检索",
+          "已有 3 个机构页面提供依据，不再发送检索词。"
+        ],
+        [
+          "检索",
+          "合并去重",
+          "共保留 3 条材料，本次联网取得 3 条"
+        ],
+        [
+          "检索",
+          "机构网页核对入选",
+          "3 条"
+        ],
+        [
+          "检索",
+          "OpenStax 教材节选入选",
+          "0 条"
+        ],
+        [
+          "检索",
+          "Crossref 摘要入选",
+          "0 条"
+        ]
+      ]
+    },
+    {
+      "question": "电灯为什么会发光？",
+      "english": "light bulb emission",
+      "alternate": "electric lighting",
+      "at": "2027-01-01T19:14:53",
+      "seconds": 5.84,
+      "fetched": 0,
+      "kinds": {},
+      "components": {},
+      "cards": [],
+      "log": [
+        [
+          "检索",
+          "本地资料库",
+          "匹配 0 条摘述"
+        ],
+        [
+          "策划",
+          "检索目标",
+          "寻找解释所问现象的材料"
+        ],
+        [
+          "检索",
+          "OpenStax 教材",
+          "第 1 轮「light bulb emission」 · 通过 0 条"
+        ],
+        [
+          "检索",
+          "Crossref",
+          "第 1 轮「light bulb emission」 · 通过 0 条 · 排除 正文缺少主题词 7 条、缺少解释依据 1 条"
+        ],
+        [
+          "主编",
+          "换词补检",
+          "现有资料不足以回答完整问题，改用第二组关键词。"
+        ],
+        [
+          "检索",
+          "OpenStax 教材",
+          "第 2 轮「electric lighting」 · 通过 0 条"
+        ],
+        [
+          "检索",
+          "Crossref",
+          "第 2 轮「electric lighting」 · 通过 0 条 · 排除 缺少解释依据 3 条、正文缺少主题词 5 条"
+        ],
+        [
+          "检索",
+          "合并去重",
+          "共保留 0 条材料，本次联网取得 0 条"
+        ],
+        [
+          "检索",
+          "机构网页核对入选",
+          "0 条"
+        ],
+        [
+          "检索",
+          "OpenStax 教材节选入选",
+          "0 条"
+        ],
+        [
+          "检索",
+          "Crossref 摘要入选",
+          "0 条"
+        ]
+      ]
+    }
+  ],
+  "end": "2027-01-01T19:14:53"
+}

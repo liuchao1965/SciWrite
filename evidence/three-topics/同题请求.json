@@ -1,0 +1,20 @@
+{
+  "method": "POST",
+  "path": "/api",
+  "fields": {
+    "action": "start",
+    "mode": "article",
+    "direct": true,
+    "question": "海水为什么是咸的？",
+    "reader": "普通读者",
+    "length": 500,
+    "live": true,
+    "online": true,
+    "consent": true,
+    "rounds": 1,
+    "supplement": true,
+    "allowReference": true
+  },
+  "started": false,
+  "model_calls": 0
+}

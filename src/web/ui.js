@@ -2,12 +2,14 @@
 const $=id=>document.getElementById(id),view=$('view'),modal=$('dialog');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const types={S:'ok',U:'weak',C:'bad',R:'pending',M:'lost'};
-const modeName={study:'对照实验',create:'创作短文',audit:'核查初稿'};
+const modeName={article:'完整创作',study:'对照实验',create:'创作短文',audit:'核查初稿'};
+const publicScope='按需读取 NASA、NOAA（含美国国家气象局）、USGS、斯克里普斯海洋研究所、英国地质调查局、伊利诺伊大学或耶鲁大学的指定网页。';
 const tone=r=>r.status==='核查通过'?'ok':'weak';
 const topics={oled:'深色模式',mars:'火星计时',moon:'月球自转',lab:'虚构样屏',custom:'自备摘录'};
 const btn=(t,a,cl='outline')=>`<button class="${cl}" data-cmd="${a}">${esc(t)}</button>`;
 const badge=(s,cl)=>`<span class="pill ${cl}">${esc(s)}</span>`;
-let cfg,kind='oled',mode='study',result,idx=0,version=0,busy=false,timer;
+const researchScope='在本机匹配 OpenStax 教材目录，只向 openstax.org 请求章节页面。Crossref 只接收检索词，可能包含千问提炼的英文术语。';
+let cfg,kind='oled',mode='article',result,idx=0,version=0,busy=false,timer;
 async function api(action,data={}){
  const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Studio':document.querySelector('meta[name=session]').content},body:JSON.stringify({...data,action})});
  const x=await r.json();if(!r.ok)throw Error(x.error||'本地服务无法完成请求。');return x
@@ -23,37 +25,122 @@ function state(text){$('state').textContent=text}
 function srcHTML(r){
  return r.url?`<a href="${esc(r.url)}" target="_blank" rel="noreferrer noopener">${esc(r.source||r.publisher)} ↗</a>`:esc(r.source||r.publisher)
 }
+function newQuestion(){
+ if(!cfg.direct)return home();
+ mode='article';result=null;
+ state('尚未联网');
+ view.innerHTML=`<section class="ask">
+ <div class="intro between"><div><h1>你想了解什么？</h1>
+ <p>输入一个科普问题，工作室会查资料、写文章、核对事实。资料不足时，千问可以先写一篇待核实的参考稿。</p></div>${flightArt()}</div>
+ <div class="card askbox">
+ ${cfg.referenceDraft?'':'<p class="callout warn">这是旧版工作室，资料不足时会停止写作。请切换到新打开的工作室。</p>'}
+ <label for="question">核心问题</label>
+ <input id="question" maxlength="100" autocomplete="off" placeholder="例如，海水为什么是咸的？">
+ <p id="askStatus" class="callout warn" role="alert" hidden></p>
+ <div class="examples flex"><span>试试</span>${cfg.articles.slice(0,3).map((p,i)=>btn(p.name,'example:'+i,'text')).join('')}</div>
+ <div class="line askfoot"><span class="small">${esc(cfg.reader||'普通读者')} · 约 500 字 · 千问</span>
+ <button class="primary" id="start" data-cmd="ask">开始创作 →</button></div></div>
+ <p class="small askhint">确认后才会联网。请勿输入个人信息。</p></section>`;
+ $('question').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&!e.repeat){e.preventDefault();confirmQuestion().catch(e=>tell(e.message))}
+ };
+ window.scrollTo(0,0)
+}
+async function confirmQuestion(){
+ const input=$('question'),question=input.value.trim();
+ if(question.length<2){$('question').focus();return tell('请写一个具体的科普问题。')}
+ // 先向当前本机服务确认它实际识别的子问题，预览不会联网或请求千问。
+ const plan=await api('plan',{question});
+ if(input!==$('question')||input.value.trim()!==question||modal.open||busy)return;
+ const topics=Object.keys(plan.subqueries||{});
+ const title=plan.suggestion||question;
+ const hint=topics.length
+   ?`<p class="callout" id="askPlan">将分别解释${topics.map(t=>'「'+esc(t)+'」').join('和')}，并查找两者之间的联系。</p>`
+   :!plan.subqueries?`<p class="callout warn" id="askPlan">这是旧版工作室，可能漏答。请切换到新版再创作。${plan.focus?'当前只识别到「'+esc(plan.focus)+'」。':''}</p>`:'';
+ const reader=cfg.reader||'普通读者';
+ dialog('确认本次创作',`<div id="askScope">
+ <h3>${esc(title)}</h3>
+ ${plan.suggestion?'<label class="callout"><input id="useCorrection" type="checkbox" checked> 将原题中的“附”改为“浮”</label>':''}
+ ${hint}
+ <p class="note">${esc(reader)} · 约 500 字 · 自动检查与修改最多 1 轮</p>
+ <p>联网检索公开资料，由硅基流动的千问撰写和复核。模型请求可能计费。</p>
+ ${cfg.referenceDraft?'<label class="callout"><input type="checkbox" id="allowReference" checked> 资料不足时，允许千问用已有知识写一篇待核实的参考稿</label>':''}
+ <details class="addExcerpts"><summary>查看发送范围</summary>
+ <p class="note">${publicScope}${researchScope}</p>
+ <p class="note">${esc(cfg.model)} 将按需接收题目、检索词、读者、篇幅、筛选用的资料、提纲、正文和退修意见。含重试最多 14 次模型请求。找不到依据时可重新拟词或换来源检索。检索、选材和退修共用一次补查机会。服务商可能保留请求内容。</p></details>
+ ${cfg.configured?'':'<label class="mt">硅基流动 API 密钥<input type="password" id="askKey" autocomplete="off" placeholder="仅用于本次创作"></label>'}
+ <p role="alert" id="askError" class="note"></p></div>`,btn('同意并创作','writeQuestion','primary')+btn('取消','close'));
+ $('askScope').dataset.original=question;
+ $('askScope').dataset.question=title;
+ if($('useCorrection'))$('useCorrection').onchange=()=>{
+  const selected=$('useCorrection').checked?title:question;
+  $('askScope').querySelector('h3').textContent=selected;
+  $('askScope').dataset.question=selected
+ }
+}
+function writeQuestion(){
+ const question=$('askScope').dataset.question;
+ if($('askScope').dataset.original!==$('question').value.trim()){modal.close();return confirmQuestion()}
+ const key=$('askKey');
+ if(key&&!key.value.trim()){$('askError').textContent='请填写本次使用的密钥。';key.focus();return}
+ const data={mode:'article',key:'article',direct:true,question,reader:cfg.reader||'普通读者',length:500,
+  live:true,online:true,rounds:1,supplement:true,consent:true,allowReference:$('allowReference')?.checked===true};
+ if(key){data.password=key.value.trim();key.value=''}
+ modal.close();return launch(data)
+}
+function toolsMenu(){
+ const notes={article:'调整读者、篇幅和联网选项，或离线阅读示范稿',study:'对比语言审校和事实核查后的稿件',create:'用预设材料或自备摘录写一篇短文',audit:'逐句核对已有稿件'};
+ dialog('实验工具',Object.entries(modeName).map(([k,t])=>`<button class="file" data-cmd="mode:${k}">${t}<span>${notes[k]}</span></button>`).join(''))
+}
 function home(){
  if(busy)return;
  state("本机处理");result=null;
+ const article=mode==='article';
  view.innerHTML=`<section class="intro between"><div><div class="eyebrow">科普写作　/　新建任务</div>
- <h1>写一篇经得起追问的科普短文</h1>
- <p>先选题，再逐句核对证据。你可以对照两个版本，查看哪些改动有依据。</p></div>${$('illustration').innerHTML}</section>
- <div class="layout"><section class="card formcard">
- <div class="line"><h2>写作任务</h2><span class="tag">默认离线</span></div>
- <div class="tabs" id="modes">${Object.entries(modeName).map(([k,t])=>btn(t,'mode:'+k,k===mode?'active':'')).join('')}</div>
- <div class="note" id="description"></div>
+ <h1>${article?'从一个好问题，写出一篇科普文章':'写一篇经得起追问的科普短文'}</h1>
+ <p>${article?'选题、查资料、写正文，再从完整性、可读性和科学准确性三个角度审稿。':'先选题，再逐句核对证据。你可以对照两个版本，查看哪些改动有依据。'}</p></div>${article?flightArt():$('illustration').innerHTML}</section>
+ <div class="layout"><section class="card formcard ${article?'creation':''}">
+ <div class="line"><h2>写作任务</h2><span class="tag" id="networkMode">默认离线</span></div>
+ <h3 class="toolName">${modeName[mode]}</h3>
+ <div class="note" id="description" ${article?'hidden':''}></div>
  <div id="topics" class="chips"></div>
- <label>核心问题<input id="question" maxlength="100" autocomplete="off" placeholder="写出这篇文章想回答的具体问题"></label>
- <div class="fields"><label>目标读者<select id="reader">${cfg.readers.map(t=>`<option ${cfg.reader===t?'selected':''}>${t}</option>`).join('')}</select></label>
- <label>目标篇幅<select id="length"><option value="100">约 100 字</option><option selected value="150">约 150 字</option><option value="200">约 200 字</option></select></label>
- <label>退修上限<select id="limit"><option value="0">只核查</option><option value="1">1 轮</option><option selected value="2">2 轮</option></select></label></div>
+ <label>${article?'科普主题或问题':'核心问题'}<input id="question" maxlength="100" autocomplete="off" placeholder="写出这篇文章想回答的具体问题"></label>
+ <div class="fields ${article?'pair':''}"><label>目标读者<select id="reader">${cfg.readers.map(t=>`<option ${(cfg.reader||(article?'普通读者':''))===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>目标篇幅<select id="length">${article?'<option value="500">约 500 字</option><option value="800">约 800 字</option><option value="1200">约 1200 字</option>':'<option value="100">约 100 字</option><option selected value="150">约 150 字</option><option value="200">约 200 字</option>'}</select></label>
+ <label id="revisionOpt" ${article?'hidden':''}>${article?'自动检查与修改':'退修上限'}<select id="limit"><option value="0">只核查</option><option ${article?'selected':''} value="1">最多 1 轮</option><option ${article?'':'selected'} value="2">最多 2 轮</option></select></label></div>
  <div class="line"><span class="small" id="mem">${cfg.reader?'已保存受众 · '+esc(cfg.reader):'未保存偏好'}</span><div>${btn("记住读者","memorize","text")}${btn('清除','forget','text')}</div></div>
- <label id="draftLabel" class="mt">待核查稿件<textarea id="draft" rows="4" spellcheck="false"></textarea></label>
+ ${article?'<details class="addExcerpts"><summary>补充公开摘录（可选）</summary><p class="note">每行一条，最多 6 条，每条 6 至 600 字。请去掉网址和个人信息。</p><textarea id="excerpts" aria-label="补充公开摘录" rows="4" placeholder="粘贴可以公开使用的资料…"></textarea></details>':'<label id="draftLabel" class="mt">待核查稿件<textarea id="draft" rows="4" spellcheck="false"></textarea></label>'}
  <p class="note" id="draftNote"></p>
  <div class="topline mt">
- <label class="check" id="webOpt"><input type="checkbox" id="live">联网回读原始网页，核对证据位置</label>
- <label class="check" id="qOpt"><input type="checkbox" id="online">使用千问处理本次文字</label>
- <p class="small mt" id="privacy"></p>
+ <div class="${article?'choices':''}">
+ <label class="check" id="webOpt"><input type="checkbox" id="live">${article?'联网检索资料（无需密钥）':'联网回读原始网页，核对证据位置'}</label>
+ <label class="check" id="qOpt"><input type="checkbox" id="online">${article?'千问撰写并复核全文':'使用千问处理本次文字'}</label>
  </div>
- <div class="finish"><span id="sendHint" class="small"></span><button class="primary" id="start" data-cmd="start">开始核查 →</button></div>
+ <p class="small mt" id="privacy">仅使用本机规则。无法判定的改写保留待复核。</p>
+ <div id="scope" class="scope mt" hidden>
+  <div class="line"><b>本次联网</b><button class="text" data-cmd="offline">改用本机</button></div>
+  <div id="destinations" aria-live="polite">
+   <p id="sourceScope" hidden></p>
+   <p id="modelScope" hidden></p>
+  </div>
+  <details id="sendDetails"><summary>查看发送详情</summary><div id="preview"></div></details>
+ </div>
+ ${cfg.configured?'':'<label class="mt" id="keyLabel" hidden>硅基流动 API 密钥<input id="key" type="password" autocomplete="off" placeholder="仅用于本次任务"></label>'}
+ </div>
+ <div class="finish"><span id="sendHint" class="small"></span><button class="primary" id="start" data-cmd="start" aria-describedby="destinations sendHint">开始核查 →</button></div>
  </section><section class="card formcard sticky"><div id="material"></div></section></div>`;
- changeTopic(kind);
- $('online').onchange=$('live').onchange=privacy
+ $('online').onchange=$('live').onchange=privacy;
+ if(article)$('limit').onchange=$('length').onchange=privacy;
+ if(article)return pickArticle(0);
+ changeTopic(kind)
 }
 function changeMode(m){
+ if((mode==='article')!==(m==='article')){
+  mode=m;kind='oled';return home()
+ }
+ if(m==='article')return;
  mode=m;
- document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('active',b.dataset.cmd==='mode:'+m));
+ view.querySelector('.toolName').textContent=modeName[m];
  $('draftLabel').hidden=m==='create';
  $('length').disabled=m!=='create';
  $('description').textContent=({create:'从提纲到初稿，再审校和核查。离线时按资料顺序整理摘录。',audit:'逐句审查原稿，交给作者修改问题段，再核查改写结果。',study:'先做语言审校得到 A 稿，再加入证据核查和退修得到 B 稿。'})[m];
@@ -76,16 +163,70 @@ function changeTopic(k){
  changeMode(mode)
 }
 function privacy(){
- let remote=$('online').checked||$('live').checked;
- $('privacy').textContent=$('online').checked?'使用 '+cfg.model+'。发送前将展示本轮所用材料。':'仅使用本机规则。无法判定的改写保留待复核。';
- $('sendHint').textContent=remote?'先确认发送范围':'不发送数据';
- $('start').textContent=remote?'确认范围 →':({audit:'开始核查',create:'整理短文',study:'运行对照'})[mode]+' →'
+ const online=$('online').checked,live=$('live').checked,remote=online||live;
+ const article=mode==='article',auto=article&&online&&cfg.autoRevision;
+ $('revisionOpt').hidden=article&&!auto;
+ const rounds=auto?+$('limit').value:0;
+ state(remote?'待授权联网':'本机处理');
+ $('networkMode').textContent=remote?'本次需授权':'默认离线';
+ $('privacy').hidden=remote;
+ $('scope').hidden=!remote;
+ $('sourceScope').hidden=!live;
+ $('sourceScope').textContent=!live?'':mode==='article'?researchScope:'读取 '+cfg.library[kind].publisher+' 的公开网页。该网站不会收到稿件或密钥。';
+ if(live&&mode==='article'&&cfg.researchV2)$('sourceScope').textContent=publicScope+researchScope+'不向检索网站发送个人摘录或密钥。';
+ $('modelScope').hidden=!online;
+ if(rounds&&live)$('sourceScope').textContent+=' 退修缺证时另补查一次，检索词由题目和问题类型生成，不发送正文。';
+ const fields=article?'题目、读者、篇幅、提纲、摘录、资料和正文'+(rounds?'、退修意见和修订稿':'')+'，最多请求 '+((live&&cfg.researchV2?8:6)+rounds*(+$('length').value===500?4:6))+' 次，可能产生费用':(mode==='create'?'题目、读者、篇幅、材料和生成的提纲、稿件':'读者、材料和稿件')+'，退修时还会收到核查意见和修订稿';
+ if(article)$('modelScope').dataset.settings=[online,live,rounds,$('length').value].join('/');
+ $('modelScope').textContent=online?'千问（硅基流动）将按需接收'+fields+'。服务商可能保留内容，请勿输入隐私信息。':'';
+ if($('key')){
+  $('keyLabel').hidden=!online;
+  if(!online)$('key').value=''
+ }
+ if(!remote)$('sendDetails').open=false;
+ preview();
+ $('sendHint').textContent=remote?'仅授权本次任务':'不发送数据';
+ const action=mode==='article'?articleAction():{audit:'开始核查',create:online?'开始创作':'整理短文',study:'运行对照'}[mode];
+ $('start').textContent=(remote?'同意并':'')+action+' →';
+ $('start').dataset.cmd=remote?'authorize':'start'
 }
 const lines=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
+function preview(){
+ if(mode==='article')return articlePreview();
+ const parts=[];
+ if($('live').checked)parts.push('公开网页\n'+cfg.library[kind].url);
+ if($('online').checked){
+  parts.push('模型　'+cfg.model);
+  if(mode==='create')parts.push('题目　'+$('question').value.trim()+'\n目标篇幅　'+$('length').value+' 字');
+  parts.push('读者　'+$('reader').value);
+  const materials=kind==='custom'?lines('excerpts'):cfg.library[kind].cards.map(x=>x[2]);
+  parts.push('参考材料\n'+materials.join('\n'));
+  if(mode!=='create')parts.push('稿件\n'+lines('draft').join('\n'));
+  parts.push(cfg.configured?'使用本机配置的密钥验证身份。':'密钥仅用于向硅基流动验证身份。')
+ }
+ $('preview').textContent=parts.join('\n\n')
+}
+view.addEventListener('input',e=>{
+ if(view.querySelector('.ask')){$('askStatus').hidden=true;return}
+ if(mode==='article'&&['question','excerpts'].includes(e.target.id))return privacy();
+ if(['question','length','reader','excerpts','draft'].includes(e.target.id))preview()
+});
 function input(){
  const d={key:kind,question:$('question').value.trim(),reader:$('reader').value,length:+$('length').value,limit:+$('limit').value,
   live:$('live').checked,online:$('online').checked,mode};
  if(!d.question)throw Error('请补充要回答的具体问题。');
+ if(mode==='article'){
+  d.key='article';d.excerpts=lines('excerpts');
+  if(cfg.autoRevision){
+   d.rounds=d.online?d.limit:0;
+   d.supplement=!!(d.live&&d.rounds);
+   if(d.online&&$('modelScope').dataset.settings!==[d.online,d.live,d.rounds,d.length].join('/')){
+    privacy();throw Error('退修或篇幅设置已变化，请核对发送范围。')
+   }
+  }
+  if(!matchedPack()&&!d.live&&d.excerpts.length<(d.online?1:2))throw Error('新主题请补充公开摘录，或勾选联网检索。');
+  return d
+ }
  if(kind==='custom'){
   d.excerpts=lines('excerpts');
   if(d.excerpts.length<2||d.excerpts.length>5)throw Error('请每行填写一条公开摘录，共 2 至 5 条。')
@@ -97,20 +238,29 @@ function input(){
  }
  return d
 }
-function confirmInput(){
- const d=input();if(!d.online&&!d.live)return launch(d);
- dialog('核对本次发送范围',`${d.live?'<p class="callout">本机只向资料网站请求指定公开网页，不携带稿件或密钥。</p><p class="note">'+esc(cfg.library[kind].url)+'</p>':''}
- ${d.online?`<div class="doc"><b>硅基流动 · ${esc(cfg.model)}</b><p>以下文字及后续生成的提纲、修订稿、核查意见会按需发送。服务端可能处理或保留请求内容，请勿输入私人信息。</p>
- <pre>${esc([d.question,d.reader+' · '+modeName[mode],...(d.excerpts||cfg.library[kind].cards.map(x=>x[2])),...(d.draft||[])].join('\n'))}</pre>
- ${cfg.configured?'<p class="small">已配置本机服务密钥，不向浏览器显示。</p>':'<label>本次使用的 API 密钥<input id="key" type="password" autocomplete="off" placeholder="仅当前任务使用"></label>'}</div>`:''}
- <label class="check"><input id="allow" type="checkbox">我已查看并同意本次联网范围</label><p id="err" class="note"></p>`,btn('确认运行','proceed','primary')+btn('取消','close'))
+function startTask(authorized){
+ const d=input();
+ const modelShown=!$('modelScope').hidden,sourceShown=!$('sourceScope').hidden;
+ if(authorized!==(d.online||d.live)||d.online!==modelShown||d.live!==sourceShown){
+  privacy();throw Error('联网选项已变化，请重新确认。')
+ }
+ if(d.online&&!cfg.configured){
+  const key=$('key');
+  if(!key.value.trim()){key.focus();throw Error('请填写本次使用的 API 密钥。')}
+  d.password=key.value.trim();key.value=''
+ }
+ if(authorized)d.consent=true;
+ return launch(d)
 }
 function steps(log){
  return log.map(([a,w,o],i)=>`<div class="entry"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(a)}</span><span><strong>${esc(w)}</strong>　${esc(o)}</span></div>`).join('')
 }
 async function launch(d){
+ if(d.mode==='article'&&(d.live||d.supplement)&&!(cfg.reviewVersion>=3)){
+  tell('此窗口的检索来源已过期，未发送请求。请在新版工作室中创作。');return
+ }
  if(busy)return;busy=true;state("运行中");
- const submit=$('start');submit.disabled=true;
+  const submit=$('start')||document.querySelector('[data-cmd="reviseArticle"],[data-cmd="useSources"]');submit.disabled=true;
  let saved;
  try{
   const {job}=await api('start',d);delete d.password;
@@ -122,12 +272,20 @@ async function launch(d){
    if(!r.busy){show(r);break}
    $('log').innerHTML=steps(r.steps);await new Promise(resolve=>setTimeout(resolve,650))
   }
- }catch(e){if(saved)view.replaceChildren(saved);state("本机处理");throw e}
+ }catch(e){
+  if(saved)view.replaceChildren(saved);
+  if(view.querySelector('.ask')){
+   state('任务已停止');$('askStatus').textContent=e.message;$('askStatus').hidden=false;
+   $('question').focus();return
+  }
+  if($('start'))privacy();else state('保留原稿');throw e
+ }
  finally{delete d.password;busy=false;submit.disabled=false}
 }
 
 function show(r){
  result=r;idx=0;version=0;kind=r.key;mode=r.mode;
+ if(mode==='article')return showArticle(r);
  view.innerHTML=`<div class="intro between">
  <div><div class="eyebrow flex">${r.replay?'实测回放 · 当前未联网':'本轮结果'}　/　${modeName[mode]}　${badge("最终 · "+r.status,tone(r))}</div>
  <h1>${esc(r.task.title)}</h1><p>${esc(r.model)}　·　${r.calls} 次模型请求　·　${r.versions.length} 次核查　·　${r.seconds} 秒　·　${esc(r.at.replace('T',' '))}</p></div>
@@ -173,18 +331,41 @@ async function dispatch(cmd){
  const [a,b]=cmd.split(':');
  switch(a){
  case 'close':modal.close();return;
- case 'back':home();window.scrollTo(0,0);return;
+ case 'back':newQuestion();window.scrollTo(0,0);return;
+ case 'tools':return toolsMenu();
+ case 'example':$('askStatus').hidden=true;$('question').value=cfg.articles[+b].title;$('question').focus();return;
+ case 'ask':return confirmQuestion();
+ case 'writeQuestion':return writeQuestion();
  case 'topic':changeTopic(b);return;
- case 'mode':changeMode(b);return;
+ case 'pick':return pickArticle(+b);
+ case 'source':return articleSource(+b);
+ case 'articleExport':return articleExport();
+ case 'useSources':return chooseSources();
+ case 'reviseArticle':return chooseSources(true);
+ case 'writeFromSources':return writeFromSources();
+ case 'editArticle':{
+  const previous=result;
+  home();
+  $('question').value=previous.task.title;
+  $('reader').value=previous.task.reader;
+  $('excerpts').value=previous.supplied.join('\n');
+  document.querySelector('.addExcerpts').open=!!previous.supplied.length;
+  privacy();$('question').focus();return}
+ case 'mode':{
+  modal.close();
+  if(view.querySelector('.toolName'))return changeMode(b);
+  const question=view.querySelector('.ask #question')?.value.trim();
+  mode=b;kind='oled';home();
+  if(question&&mode==='article'){$('question').value=question;privacy()}
+  window.scrollTo(0,0);return
+ }
  case 'memorize':case 'forget':{
   cfg.reader=(await api('remember',{reader:a==='forget'?'':$('reader').value})).reader;
   $('mem').textContent=cfg.reader?'已保存受众 · '+cfg.reader:'已清除偏好';return}
- case 'start':return confirmInput();
- case 'proceed':{
-  if(!$('allow').checked){$('err').textContent='请先确认发送范围。';return}
-  if($('key')&&!$('key').value.trim()){$('err').textContent='请填写本次使用的密钥。';return}
-  const d={...input(),consent:true,password:$('key')?.value||''};
-  modal.close();return launch(d)}
+ case 'offline':
+  $('online').checked=$('live').checked=false;privacy();$('start').focus();return;
+ case 'start':return startTask(false);
+ case 'authorize':return startTask(true);
  case 'ver':version=+b;idx=0;draw();return;
  case 'claim':idx=+b;draw();if(innerWidth<=790)$('detail').scrollIntoView({block:'start'});return;
  case 'compare':return compare();
@@ -198,10 +379,13 @@ async function dispatch(cmd){
  case 'download':{
   const data=await api('export',{rid:result.rid,confirmed:true});
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.text],{type:'text/markdown;charset=utf-8'}));
-  a.download='SciWrite-'+result.key+'-'+result.rid.slice(0,7)+'.md';a.click();
+  a.download=(result.referenceDraft?'SciWrite-待核实-':'SciWrite-')+result.key+'-'+result.rid.slice(0,7)+'.md';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);modal.close();return}
- case 'replay':return dialog('实测回放',`<p class="note">读取随项目保存的公开样例和模型实测结果。本次查看不会联网。</p>${Object.entries(cfg.replays).map(([k,t])=>`<button class="file" data-cmd="load:${k}">${esc(t)}<span>${esc(k==='mercury'?'水星的一年、自转周期和太阳日有什么不同？':cfg.library[k==='create'?'oled':k].title)}</span></button>`).join('')||'未找到样例。'}`);
- case 'load':{const rec=await api('replay',{key:b});modal.close();show(rec);return}
+ case 'replay':return dialog('实测回放',`<p class="note">读取随项目保存的公开样例和模型实测结果。本次查看不会联网。</p>
+ ${cfg.factCase?'<button class="file" data-cmd="load:facts">海水 · 事实核查对照<span>用新版规则复查千问实测稿，查看原句、证据和修订建议</span></button>':''}
+ ${cfg.partialReplay?'<button class="file" data-cmd="load:salt_partial">海水 · 部分采纳实测稿<span>375 字符 · 已有三条资料，可继续退修</span></button>':''}
+ ${cfg.autoRevision?'<button class="file" data-cmd="load:salt">海水 · 五节实测原稿<span>海水为什么是咸的？ · 可直接退修</span></button>':''}${Object.entries(cfg.replays).map(([k,t])=>`<button class="file" data-cmd="load:${k}">${esc(t)}<span>${esc(k==='mercury'?'水星的一年、自转周期和太阳日有什么不同？':cfg.library[k==='create'?'oled':k].title)}</span></button>`).join('')||'未找到样例。'}`);
+ case 'load':{const rec=await api('replay',{key:b});if(b==='facts')return showFactCase(rec);modal.close();show(rec);return}
  }
 }
 modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()});
@@ -209,4 +393,13 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  dispatch(b.id==='home'?'back':b.id==='replay'?'replay':b.dataset.cmd).catch(e=>tell(e.message))
 });
-api('config').then(c=>{cfg=c;home()}).catch(e=>tell(e.message));
+api('config').then(c=>{
+ cfg=c;
+ // 更新文件后，旧的本机进程仍可能为上一次练习提供服务。
+ if(c.direct&&!c.referenceDraft)document.title='SciWrite · 旧版工作室';
+ if(!c.articles||typeof articleAction!=='function'){
+  delete modeName.article;mode='study';
+  tell('这是旧版会话。请在新启动的工作室里体验完整创作。')
+ }
+ newQuestion()
+}).catch(e=>tell(e.message));

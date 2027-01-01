@@ -1,0 +1,342 @@
+[
+  {
+    "name":"海水的颜色",
+    "match":"(?:海水|海洋|大海|海面|海里|海(?=是|为|看|呈|会|怎)).{0,16}(?:蓝|颜色|呈色)|(?:蓝色|颜色).{0,8}(?:的海水|的大海|的海洋)|(?:why|how).{0,24}(?:sea|ocean).{0,16}(?:blue|colo[u]?r)|ocean colo[u]?r",
+    "exclude":"塑料|蓝藻|蓝鲸|蓝鳍|蓝环|蓝碳|蓝眼泪|发光|污染|探测器|蓝宝石|盐度|咸|淡化|潮汐|发电|蓝色经济|结冰|蓝色垃圾|plastic|whale|bioluminescen",
+    "queries":[["海水 颜色 光吸收","ocean color water absorption"],["海洋 光学 蓝光 散射","seawater light absorption scattering blue"]],
+    "subject":"海水|海面|海洋|大海|水分子|水体|ocean|seawater|sea water|water molecules",
+    "aspect":"蓝色|呈蓝|显蓝|蓝光|蓝的|海水颜色|海洋颜色|blue|ocean colo[u]?r",
+    "support":"(?:吸收|散射|反射).{0,20}(?:红光|蓝光|波长|光线|光谱|光的|色光)|(?:水分子|红光|蓝光|色光|波长|光线|阳光|可见光).{0,25}(?:吸收|散射)|absorp|absorb|backscatt|light scattering",
+    "offtopic":"微塑料|蓝色塑料|蓝鲸|蓝碳|蓝色经济|microplastic|blue plastic|blue whale|blue carbon|blue economy",
+    "pages":[
+      {
+        "publisher":"NOAA 美国国家海洋局",
+        "title":"为什么海洋呈蓝色",
+        "url":"https://oceanservice.noaa.gov/facts/oceanblue.html",
+        "anchors":["water absorbs colors","red part of the light spectrum","blue part of the light spectrum","floating sediments and particles"],
+        "brief":"海水看起来是蓝色的，主要因为水会吸收阳光中偏红的光。海水像滤光片，经过这种选择性吸收，留给我们看到的光中蓝光相对更突出。不过海面也可能呈绿色、红色或其他颜色。水中悬浮的泥沙和颗粒会改变返回我们眼中的光。"
+      },
+      {
+        "publisher":"斯克里普斯海洋研究所",
+        "title":"阳光进入海水后，哪些光回到我们眼里",
+        "url":"https://scripps.ucsd.edu/news/voyager-why-ocean-blue",
+        "anchors":["white light","scattered by water molecules","main absorber of light is water","absorb blue nearly as well","scattered back out of the ocean","chlorophyll","air molecules"],
+        "brief":"进入海洋的太阳白光包含多种颜色。水分子和颗粒能使光向不同方向散射，其中一部分返回水面，进入观察者眼中。藻类稀少时，水本身是主要的吸光物质。与绿光、黄光和红光相比，水对蓝光的吸收较弱，散射出水面的光就更容易以蓝光为主。藻类丰富时，叶绿素等物质会吸收蓝光和红光，返回的光可能偏绿。天空呈蓝色主要与空气分子散射短波光有关，解释海水颜色则还要考虑水对不同颜色光的吸收。"
+      },
+      {
+        "publisher":"NASA 地球科学",
+        "title":"从海岸到外海，水中的颗粒如何影响颜色",
+        "url":"https://science.nasa.gov/blogs/notes-from-the-field/2014/04/09/stormy-weather-and-radiometry-dont-mix/",
+        "anchors":["water itself absorbs most of the red light","algae and sediment","caribbean","bermuda","particles or phytoplankton","absorb the blue light"],
+        "brief":"阳光进入海水后，一部分被吸收，一部分向深处散射，还有一部分向上散射。水本身吸收了大部分红光。NASA 的野外观测介绍以加勒比海和百慕大附近海域为例，说明当水中能吸收蓝光的颗粒和浮游植物较少时，更多蓝光可以返回水面，海水显得很蓝。部分近岸海水中的藻类和泥沙会改变光的吸收和散射，使海水看上去偏绿或偏褐。"
+      }
+    ]
+  },
+  {
+    "name":"海水盐分来源",
+    "match":"(?:海水|海洋|大海|海里|海中的水|海的水).{0,18}(?:咸|盐从|盐分|含盐|有盐|盐度|盐哪|盐是)|(?:盐分|咸味|盐度).{0,12}(?:海洋|海水)|why.{0,12}(?:ocean|sea).{0,10}salty|origin of ocean salinity",
+    "exclude":"发电|抽水蓄能|淡化技术|如何淡化|制盐|盐差能|盐度计|死海|污染|鱼类|腐蚀|结冰|海水养殖|盐度变化|温度变化",
+    "queries":[["海水 盐分 来源","origin ocean salinity"],["海水 盐分 河流 岩石","seawater dissolved salts river weathering"]],
+    "subject":"海水|海洋|入海|大海|海底|流入海|seawater|sea water|ocean|marine",
+    "aspect":"咸|盐|氯离子|钠离子|溶解离子|salt|salin|sodium|chloride|dissolved ions",
+    "support":"岩石|风化|河水|河流|径流|热液|海底喷口|汇入|蒸发|rock|weathering|river|runoff|hydrothermal|seafloor vent|evaporation",
+    "offtopic":"抽水蓄能|盐差能|pumped storage|primordial water|salinity gradient energy|ocean energy",
+    "pages":[
+      {
+        "publisher":"NOAA 美国国家海洋局",
+        "title":"海洋中的盐从哪里来",
+        "url":"https://oceanservice.noaa.gov/facts/whysalty.html",
+        "anchors":["rocks on land","slightly acidic","streams and rivers","used by organisms","hydrothermal fluids","iron, zinc, and copper","chloride and sodium"],
+        "brief":"海水之所以有咸味，是因为水中溶解了盐，陆地岩石是这些盐的主要来源。落在陆地上的雨水呈弱酸性，侵蚀岩石时会释放出离子。溪流和河流把这些离子带进海洋。一部分离子被海洋生物吸收，另一些则留在海水里，浓度随时间升高。海底也有物质交换。海水渗入海底裂缝，受热后与周围岩石发生反应。水可以从岩石中获得铁、锌和铜，再通过热液喷口把它们带回海洋。氯离子和钠离子是海水中最常见的两种离子。"
+      },
+      {
+        "publisher":"斯克里普斯海洋研究所",
+        "title":"海水的咸味和含盐量",
+        "url":"https://scripps.ucsd.edu/news/voyager-what-makes-ocean-salty-and-how-much-salt-ocean",
+        "anchors":["35 grams of salt","sodium chloride","from rivers","seabed","millions of years","dilute the ocean","evaporation","ocean currents"],
+        "brief":"海盐的主要成分是氯化钠，也含有镁、钙、钾等元素。河流、海床和深部喷口长期向海洋输送溶解的矿物质。海盐的积累经历了数百万年。与海洋已有的盐量相比，几十年甚至几百年间新增的盐量很少。例如，平均每千克海水约含 35 克溶解盐。但各处海水并非一样咸，大量降雨会稀释海水，蒸发则会使海水变得更咸。海冰融化或形成也能改变盐度，洋流还可以把盐度不同的水带到其他海域。"
+      },
+      {
+        "publisher":"NASA 地球观测站",
+        "title":"海面盐度观测与区域差异",
+        "url":"https://science.nasa.gov/earth/earth-observatory/a-measure-of-salt-78250/",
+        "anchors":["aquarius instrument","may 27 to june 2, 2012","grams per kilogram","35 grams","amazon","fresh runoff","strong evaporation","mediterranean seas saltier"],
+        "brief":"NASA 介绍了 Aquarius 仪器观测的近海面盐度。2012 年 5 月 27 日至 6 月 2 日的图中，平均每千克海水含盐约 35 克。亚马逊河等河流把大量淡水带入海洋，淡水向海中扩散，能降低附近的盐度。强烈蒸发等过程可使红海和地中海的海水更咸。"
+      },
+      {
+        "publisher":"USGS 美国地质调查局",
+        "title":"从降雨、河流到海洋",
+        "url":"https://www.usgs.gov/water-science-school/science/why-ocean-salty",
+        "anchors":["carbonic acid","streams and rivers","hydrothermal vents"],
+        "brief":"雨水溶入空气中的二氧化碳形成碳酸，呈弱酸性。降雨和岩石发生物理与化学作用，矿物质以离子形式溶入水中，随径流进入河流，最终到达海洋。海底热液喷口也会向海洋输送溶解的矿物质。"
+      }
+    ]
+  },
+  {
+    "name":"地球极光",
+    "match":"极光|aurora",
+    "exclude":"火星|木星|土星|其他行星|车|mars\\b|jupiter|saturn",
+    "queries":[["极光","aurora solar wind"],["极光 地球 磁场","auroral emission earth atmosphere electrons"]],
+    "subject":"极光|aurora|northern lights",
+    "aspect":"极光|aurora|northern lights",
+    "support":"磁场|带电粒子|太阳风|碰撞|高层大气|magnet|solar wind|electron|collis|upper atmosphere",
+    "offtopic":"火星|木星|土星|jupiter|jovian|mars\\b|martian|saturn",
+    "pages":[
+      {
+        "publisher":"NASA Science","title":"地球极光的形成和颜色",
+        "url":"https://science.nasa.gov/sun/auroras/",
+        "anchors":["solar wind","magnetic shield","upper atmosphere","oxygen"],
+        "brief":"太阳风与地球磁场相互作用时可传递能量。高能粒子与高层大气的原子和分子碰撞，使它们获得能量并发光，形成极光。例如，常见的绿色极光来自受电子激发的氧原子。极光常见于磁力线与大气相交的高纬度地区。"
+      }
+    ]
+  },
+  {
+    "name":"潮汐成因",
+    "match":"潮汐|涨潮|退潮|海潮|涨落潮",
+    "exclude":"发电|预报|潮汐锁定|红潮|潮汐能",
+    "queries":[["潮汐 引力","ocean tides gravitational attraction"],["月球 引潮力","lunar solar tidal forces"]],
+    "subject":"潮汐|潮水|涨潮|退潮|海潮|tide|tidal",
+    "aspect":"海洋|海水|海面|海岸|海潮|潮水|涨潮|退潮|ocean|sea level|seawater|sea surface|coastal|high tide|low tide",
+    "support":"引力|引潮力|引潮作用|gravity|gravitational|tidal force|tidal pull",
+    "offtopic":"大气潮|固体潮|turbine|tidal energy|tidal disruption|tidal locking|tidal power|binar(y|ies)|neutron star|black hole|seismic|atmospheric tide|tidal motions of the air",
+    "pages":[
+      {
+        "publisher":"NOAA 美国国家海洋局","title":"潮汐是怎样产生的",
+        "url":"https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+        "anchors":["creates tides","the sun and moon","tidal forces","distance"],
+        "brief":"海洋潮汐和月球、太阳对地球的引力有关。天体对地球各处的引力存在差异。引潮作用受天体质量和距离影响，距离尤其重要。太阳的质量远大于月球，但由于月球离地球近得多，月球的引潮作用更强。"
+      },
+      {
+        "publisher":"NOAA 美国国家海洋局","title":"月亮经过头顶时就会涨到最高潮吗",
+        "url":"https://oceanservice.noaa.gov/facts/moon-tide.html",
+        "anchors":["moon and sun cause tides","regular rise and fall","very long-period waves","gravitational forces","lag varies"],
+        "brief":"月球和太阳的引力作用使海洋中产生周期很长的潮波。潮波传到海岸，表现为海面有规律地上升和下降，也就是人们看到的涨潮和退潮。各地出现高潮、低潮的时刻还受当地条件影响。不同地点的潮汐有不同的时间滞后，不能只凭月亮是否在头顶判断潮位。"
+      }
+    ]
+  },
+  {
+    "name":"黑洞与光",
+    "match":"黑洞|black hole",
+    "exclude":"蒸发|霍金|合并|引力波|形成|起源|次数|数量",
+    "queries":[["黑洞 事件视界","black hole event horizon"],["黑洞 光 引力","light escape gravitational black holes"]],
+    "subject":"黑洞|black hole",
+    "aspect":"光|引力|视界|gravity|horizon|light|gravitational",
+    "support":"逃逸|逃脱|逃离|逃出|无法从|不能离开|无法离开|escape|trapped|cannot reach|cannot leave",
+    "offtopic":"analogue black hole|acoustic black hole",
+    "pages":[
+      {
+        "publisher":"NASA Science","title":"黑洞和事件视界",
+        "url":"https://science.nasa.gov/universe/black-holes/",
+        "anchors":["event horizon","even light","accretion disks","gravitational lensing"],
+        "brief":"黑洞把大量物质集中在很小的空间。事件视界是黑洞的一道边界，一旦越过它，连光也无法从内部逃出。天文学家可以通过附近恒星的运动、黑洞周围吸积盘发出的光和引力透镜效应等线索来研究黑洞。"
+      },
+      {
+        "publisher":"NASA Science","title":"黑洞的边界与我们能看到的光",
+        "url":"https://science.nasa.gov/universe/black-holes/anatomy/",
+        "anchors":["event horizon","velocity needed to escape","exceeds the speed of light","surrounding matter"],
+        "brief":"用逃逸速度来直观理解，在黑洞的事件视界以内，要逃离黑洞所需的速度会超过光速。光速已经是速度上限，所以连光也无法从里面逃出。天文学家仍可观测到尚未越过事件视界的周围物质发出的光。应把边界外物质的发光和从黑洞内部发出的光区分开。"
+      }
+    ]
+  },
+  {
+    "name":"地球四季的成因",
+    "match":"(?:为什么|为何|怎么|怎样|如何|什么原因).{0,10}(?:四季|春夏秋冬|季节(?:的)?(?:变化|更替|交替|交错|之分))|(?:四季|春夏秋冬|季节更替|季节变化).{0,8}(?:怎么|怎样|如何|成因|形成|产生|原因|由来|为什么|为何|公转|地轴)|(?:南北半球|北半球和南半球).{0,14}(?:季节|冬夏).{0,6}相反|^(?:地球的?)?(?:四季|春夏秋冬|四季更替)[？?。]?$|(?:why|what causes|how).{0,30}\\bseasons\\b",
+    "exclude":"四季豆|四季如春|四季常青|四季桂|四季花|四季海棠|四季酒店|四季歌|第五季|第[一二三四五六七八九十]季|维瓦尔第|四季轮胎|四季胎|火星|金星|木星|水星|天王星|海王星|土星|其他行星|外星|月球|赤道地区|热带地区|不明显|没有四季|四季长度|四季的长短|四季风|四季变化对|mars\\b|martian|jupiter|venus|saturn|uranus|neptune|vivaldi|sports season",
+    "queries":[["地球 四季 地轴","earth seasons axial tilt"],["季节更替 公转 日照","seasonal sunlight earth obliquity"]],
+    "subject":"地球|地轴|北半球|南半球|南北半球|\\bearth\\b|terrestrial",
+    "aspect":"四季|季节|春夏秋冬|夏季|冬季|夏天|冬天|\\bseasons?\\b|summer|winter",
+    "support":"(?:地轴|自转轴|地球的轴|地球).{0,16}(?:倾斜|倾角|斜着)|黄赤交角|(?:倾斜|斜着).{0,10}(?:地轴|自转轴|公转)|axial tilt|obliquity|axis.{0,22}tilt|tilt.{0,20}axis",
+    "offtopic":"火星|木星|四季豆|四季酒店|四季歌|martian|\\bmars\\b|football season|baseball season|vivaldi",
+    "pages":[
+      {
+        "publisher":"NASA 地球观测站","title":"从太空看地球的四季变化",
+        "url":"https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/",
+        "anchors":["seasons are caused","tilted axis","yearly orbit around the sun","more direct sunlight and longer days","december solstice","march and september equinoxes","nearly equal in length"],
+        "brief":"地球有四季，是因为地球绕太阳公转时，自转轴相对公转轨道面的垂线倾斜。六月的夏至前后，北半球朝太阳倾斜，阳光照得更直，白天也更长，北半球迎来夏天。到了十二月，南半球朝太阳倾斜，南半球迎来夏天。三月和九月的春分或秋分前后，南北半球获得的阳光接近，白天和夜晚也差不多长。"
+      },
+      {
+        "publisher":"NOAA 卫星与信息服务局","title":"为什么地球离太阳最近时，北半球却是冬天",
+        "url":"https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
+        "anchors":["axis is tilted","same direction","direct rays throughout the year","winter when earth is closest","north pole tilting toward the sun","south pole tilting toward the sun"],
+        "brief":"地球的自转轴是倾斜的。地球绕太阳运行一周，地轴指向的方向基本不变，于是一年中阳光直射的地方会变化。六月北半球更朝向太阳，十二月则是南半球更朝向太阳，两半球的夏季和冬季相反。地球与太阳的距离确实会变化，但这并非四季形成的主要原因。地球最靠近太阳时，北半球正是冬季。"
+      },
+      {
+        "publisher":"NOAA 国家浮标数据中心","title":"用手电筒理解四季里阳光照射角度的变化",
+        "url":"https://www.ndbc.noaa.gov/education/seasons_ans.shtml",
+        "anchors":["tilt of the earth's axis","flashlight is directly overhead","earth orbits the sun","rays are more dispersed","fall and spring"],
+        "brief":"地球绕太阳公转时，地轴的倾斜使同一地点在不同季节接受阳光的角度发生变化。可以拿手电筒照一个平面来理解。正对平面照，光束集中，斜着照，光束分散。以北半球为例，夏季阳光照得更直，地面和水面受热较强。冬季阳光较斜，能量分布得更分散，春秋两季的情况介于两者之间。"
+      }
+    ]
+  },
+  {
+    "name":"月食的形成",
+    "match":"月[全偏]?[食蚀]|lunar eclipse",
+    "exclude":"日食|预报|下一次|几点|日期|拍摄|摄影|古代|神话|直播|望远镜|预测|运势|solar eclipse|predict|photograph",
+    "queries":[["月食 地影","lunar eclipse"],["月全食 本影","lunar eclipse earth shadow moon orbit"]],
+    "subject":"月[全偏]?[食蚀]|lunar eclipse",
+    "aspect":"地球|地影|earth",
+    "support":"阴影|影子|本影|地影|挡住.*阳光|shadow|umbra",
+    "offtopic":"预测器|摄影|神话|占星|predictor|photography|polarimetry|astrolog",
+    "pages":[
+      {
+        "publisher":"NASA Science","title":"月食为何不会每个月发生",
+        "url":"https://science.nasa.gov/moon/eclipses/",
+        "anchors":["tilted relative","instead of eclipses every month","full moon phase","between the moon and sun","the umbra"],
+        "brief":"月食发生在满月时。当太阳、地球、月球的位置合适，地球在太阳和月球之间，地球的影子就会落在月面上，月亮看起来变暗。月球绕地球运行的轨道相对地球绕太阳运行的轨道有倾角，因此每次满月不一定都能对齐。月球整个进入地球的本影时是月全食，只有一部分进入本影时是月偏食。"
+      },
+      {
+        "publisher":"NASA Science","title":"月全食时月亮为何泛红",
+        "url":"https://science.nasa.gov/solar-system/moon/what-you-need-to-know-about-the-march-2025-total-lunar-eclipse/",
+        "anchors":["moon align","darkest part","the umbra","red-orange","earth’s atmosphere"],
+        "brief":"月食时，月球运行到地球的阴影中。月全食期间，整个月球都进入了地球影子最暗的部分，称为本影。月亮仍可能呈现红橙色。照到月面的部分阳光经过了地球大气，蓝光较容易被散射，偏红的光更容易穿过大气，照亮月面。"
+      }
+    ]
+  },
+  {
+    "name":"雷声的产生",
+    "match":"打雷|雷声|雷鸣|响雷|雷是怎么|雷是如何|thunder\\b",
+    "exclude":"雨|降水|\\brain\\b|避雷|安全|雷击|预报|神话|打雷时|触电|怕打雷|先看到|时间差|距离|先有|先听|电影|thunder god",
+    "queries":[["雷声 闪电","thunder lightning"],["雷鸣 空气 膨胀","lightning thunder air expansion shock wave"]],
+    "subject":"雷声|雷鸣|打雷|响雷|\\bthunder\\b",
+    "aspect":"闪电|放电|雷电|lightning|discharge",
+    "support":"膨胀|冲击波|声波|expan[ds]|shock wave|sound wave",
+    "offtopic":"神话|占卜|预言|etrusc|etruria|mytholog|divination",
+    "pages":[
+      {
+        "publisher":"NOAA 美国国家气象局","title":"闪电怎样产生雷声",
+        "url":"https://www.weather.gov/safety/lightning-science-thunder",
+        "anchors":["heats the air rapidly","causes it to expand","sound wave","nearest you","rumble"],
+        "brief":"打雷时听到的声音来自闪电。放电使沿途空气在极短的时间里受热膨胀，随后空气又很快冷却收缩。剧烈的变化产生声波，传到耳朵就成了雷声。一道闪电的不同部分离我们远近不同。距离近的那一段产生的声音先到，较远部分的声音随后传来，雷声就可能持续一段时间。"
+      },
+      {
+        "publisher":"NOAA 美国国家气象局","title":"雷声和空气的急剧膨胀",
+        "url":"https://www.weather.gov/source/zhu/ZHU_Training_Page/lightning_stuff/lightning2/thunder.html",
+        "anchors":["acoustic shock wave","heats the air","expands so rapidly","compresses the air","sound waves move faster"],
+        "brief":"闪电会迅速加热放电通道周围的空气。空气急剧膨胀，挤压前面的空气，形成冲击波，这正是雷声的来源。大气温度也会影响雷声的传播，例如声波在暖空气中比在冷空气中传播得快。"
+      }
+    ]
+  },
+  {
+    "name":"降雨的形成",
+    "match":"(?:为什么|怎么|为何|如何|怎样).{0,5}(?:下(?:大|小)?雨|降雨)|(?:雨滴|雨水|降雨|下雨|雨是).{0,8}(?:形成|产生|从哪|怎么来|怎么下|怎么回事)|how (?:does rain form|do raindrops form)|why does it rain",
+    "exclude":"雷|彩虹|不下|没下|酸雨|人工|预报|概率|暴雨|雨天|雨后|下雨时|雨季|雨衣|骨头|下雨前|下雨的地方|rainbow|thunder",
+    "queries":[["降雨 云滴","rain formation cloud droplets"],["降水 水滴 长大","raindrop growth precipitation"]],
+    "subject":"降雨|下雨|降水|雨滴|雨水|成(?:了)?雨|雨落|雨点|\\brain(?:fall|drops?)?\\b|precipitation",
+    "aspect":"水滴|云滴|液滴|雨滴|水珠|冰晶|水汽|水蒸气|droplet|water drop|ice crystal",
+    "support":"长大|变大|变重|够大|碰并|合并|下落|落下|落地|落到|掉落|坠落|降落|融化|grow|coalesc|\\bfall(?:s|ing)?\\b",
+    "offtopic":"酸雨|人工增雨|雨水收集|acid rain|cloud seeding|rainwater harvesting",
+    "usePages":"云滴的悬浮"
+  },
+  {
+    "name":"打雷和下雨的原因",
+    "match":"^(?=.*(?:打雷|响雷|雷声|雷鸣))(?=.*(?:下(?:着|起|大|小|暴|阵)?雨|降雨|降水|雨滴))|雷雨(?:天)?(?:是)?(?:怎么|如何|怎样)形成|(?:为什么|为何)会有雷雨|\\bthunder and rain\\b|\\brain and thunder\\b",
+    "exclude":"(?:不|没|没有|光|只|很少|未)(?:会|再|有)?(?:下(?:大|小)?雨|降雨|打雷|雷声)|为什么不|避雷|安全|危险|雷击|触电|预报|先有|先听|时间差|怎么办|能不能|可以吗|不能|神话|成语|歇后语|歌曲|电影|害怕|怕打雷",
+    "components":["雷声的产生","降雨的形成"],
+    "queries":[["雷雨 闪电 降雨","thunderstorm lightning precipitation"],["雷声 云滴 降水","thunder lightning raindrop formation"]],
+    "offtopic":"神话|预言|谚语|mytholog|divination",
+    "pages":[
+      {
+        "publisher":"NOAA 美国国家强风暴实验室","title":"雷暴中为什么常有雷声和降雨",
+        "url":"https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/",
+        "anchors":["condenses and forms a cloud","when two ice particles collide","electric charges","sound waves we hear as thunder","little to no rain","heavy rain, frequent lightning"],
+        "brief":"雷暴中，湿空气上升，水汽冷却凝结成云。云向高处发展，冰粒相撞时会转移电荷。大量碰撞使电荷积累，可能引发闪电。闪电产生的声波传来，我们就听到了雷声。雷暴发展初期偶尔有闪电，雨却很少，甚至没有。到了成熟期，强降雨和频繁的闪电常一起出现。"
+      }
+    ]
+  },
+  {
+    "name":"星光闪烁",
+    "match":"(?:星星|恒星|星光|星辰|星斗|星体).{0,14}(?:眨眼|眨巴|闪烁|闪闪|闪一闪|一闪一闪|忽明忽暗)|stars? twinkle|stellar scintillation",
+    "exclude":"歌曲|歌曲名|歌词|儿歌|流星|行星|脉冲星|变星|爆炸|星星为什么会发光|双星|planet",
+    "queries":[["恒星 闪烁","stellar scintillation"],["星光 大气 湍流","starlight atmospheric turbulence scintillation"]],
+    "subject":"星星|恒星|星光|星体|星辰|starlight|\\bstars?\\b|stellar",
+    "aspect":"眨眼|闪烁|忽明忽暗|亮度变化|twinkl|scintillation",
+    "support":"大气|湍流|空气|折射|turbulence|atmospher|refraction",
+    "offtopic":"童谣|儿歌|星际闪烁|脉冲星|interstellar scintillation|pulsar|nursery rhyme",
+    "pages":[
+      {
+        "publisher":"NASA StarChild","title":"星星为什么像在眨眼",
+        "url":"https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question26.html",
+        "anchors":["steady light","movement of air","starlight to get slightly bent","star seem to twinkle","closer to the horizon"],
+        "brief":"从地面看到星星像在眨眼，主要原因在地球大气。许多恒星发出的光相当稳定，但大气中的空气在运动，星光经过时传播方向会发生微小改变。进入眼睛的光时多时少，星星看起来就会闪烁。靠近地平线的星星往往闪烁得更明显，因为星光到达我们前要穿过更长的一段大气。"
+      },
+      {
+        "publisher":"NASA Science","title":"像光点一样遥远的恒星",
+        "url":"https://science.nasa.gov/image-article/apod-2000-july-25-why-stars-twinkle/",
+        "anchors":["points of light","air pockets","point-like star","windy and changing","stars appear to twinkle"],
+        "brief":"恒星离我们很远，用肉眼看就像一个个光点。地球大气并不均匀，光穿过不同的小块空气时，同一个光点可以形成略有差别的像。空气不断流动变化，这些像的位置和数量也在变，于是从地面看，星星就显得在闪烁。"
+      }
+    ]
+  },
+  {
+    "name":"云滴的悬浮",
+    "match":"云(?:朵|层|彩|团)?[^，。？]{0,14}(?:飘在|漂在|浮在|悬浮|飘浮|漂浮|不掉|不落|不会掉|不会落|不往下|不掉下来|不坠)|clouds? (?:stay up|float)",
+    "exclude":"星云|云计算|云盘|云端|云服务|烟云|火山|蘑菇云|云海|乌云为什么是黑色|cloud computing",
+    "queries":[["云滴 悬浮","cloud droplets updrafts"],["云滴 下落速度","cloud droplets fall speed updraft"]],
+    "subject":"云滴|云朵|云中|云里|云层|云是|云由|cloud",
+    "aspect":"水滴|液滴|冰晶|云滴|droplet|ice crystal",
+    "support":"上升气流|上升的气流|下落|下沉|重力|落下|悬浮|updra(?:f|ugh)t|fall speed|settling velocity|suspended in the (?:cloud|air|atmosphere)",
+    "offtopic":"云计算|数据可视化|cloud computing|data visuali[sz]ation|aerosol activation|droplet activation|effective radius",
+    "pages":[
+      {
+        "publisher":"NOAA 卫星与信息服务局","title":"云滴怎样留在空中，又怎样变成雨",
+        "url":"https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-makes-it-rain",
+        "anchors":["clouds are made of water droplets","droplets to grow","stay suspended in the cloud","updrafts within the cloud","fall to earth as rain"],
+        "brief":"云里有许多小水滴。云中的上升气流能帮助小水滴保持悬浮。当更多的水凝结到水滴上，水滴会长大。长到一定程度，即使有上升气流也无法让它们继续悬浮，水滴便会落下来，形成雨。"
+      },
+      {
+        "publisher":"NASA","title":"云里有什么，水滴为何会落下来",
+        "url":"https://www.nasa.gov/earth/what-are-clouds-grades-5-8/",
+        "anchors":["water drops or ice crystals","suspended in the atmosphere","very small droplets","larger drops","gravity causes them to fall"],
+        "brief":"云是悬浮在大气中的小水滴或冰晶的集合。云中很多水滴非常小。小水滴聚集更多的水变成大水滴后，会在重力作用下更快地穿过空气向下落。比如，落下来的液态水滴可以形成雨。不能从云飘在空中就推断云中的水不受重力作用。"
+      }
+    ]
+  },
+  {
+    "name":"构造地震的成因",
+    "match":"地震.{0,10}(?:发生|产生|形成|成因|引起|造成|怎么来)|(?:为什么|为何|怎么|怎样|什么原因).{0,8}地震|what causes earthquakes",
+    "exclude":"预测|防震|避险|震级|诱发|火山|海啸|预警|救援|测量|余震|地震波|频繁|多发|地震后|月球|火星|建筑|破坏",
+    "queries":[["地震 断层","earthquake fault slip"],["地震 能量释放","earthquake fault friction elastic rebound"]],
+    "subject":"地震|earthquake",
+    "aspect":"断层|板块|断裂|fault|tectonic plate",
+    "support":"滑动|错动|错开|破裂|应力|能量释放|释放能量|sudden slip|stress build|releas.{0,30}energy|elastic rebound",
+    "offtopic":"震后损失|震前预报|earthquake damage|post-earthquake|pre-earthquake|earthquake prediction",
+    "pages":[
+      {
+        "publisher":"英国地质调查局","title":"构造地震中岩石为什么突然滑动",
+        "url":"https://www.bgs.ac.uk/discovering-geology/earth-hazards/earthquakes/what-causes-earthquakes/",
+        "anchors":["sudden movement along faults","frictional force","sudden slip","elastic strain","seismic waves","ground surface to shake"],
+        "brief":"构造地震可以从断层两侧岩石的运动来理解。岩石在长期作用下发生变形，断层面上的摩擦会阻碍两侧相对滑动。当这种阻力被克服，两侧岩石就可能突然错动。积累的弹性应变能以地震波等形式释放。地震波向外传播，使地面震动。"
+      },
+      {
+        "publisher":"NASA 地球观测站","title":"苏门答腊俯冲带的地震实例",
+        "url":"https://science.nasa.gov/earth/earth-observatory/sumatra-subduction-zone-43506/",
+        "anchors":["australia and sunda tectonic plates","friction between the plates","stress increases","fracture the stuck rocks","releasing energy"],
+        "brief":"在苏门答腊附近，澳大利亚板块与巽他板块相遇。板块之间的摩擦会使接触部位暂时卡住，应力逐渐增大。当应力大到足以使卡住的岩石破裂时，板块突然相对滑动，释放能量，发生地震。这是板块交界处的一个例子。"
+      }
+    ]
+  },
+  {
+    "name":"肥皂去污",
+    "match":"(?:肥皂|香皂|皂液).{0,14}(?:去污|去油|油污|油渍|洗掉油|洗去油|洗干净|洗净|洗涤)|(?:去污|油污).{0,12}肥皂|how does soap (?:clean|work)",
+    "exclude":"润滑|硬水|制备|制作|制造|配方|洗衣粉|对比|区别|杀菌|皮肤病|soap grease plant|lubricat",
+    "queries":[["肥皂 去污","soap micelles cleaning"],["肥皂 亲水 疏水","soap detergency oily soil"]],
+    "subject":"肥皂|香皂|皂分子|soap|surfactant",
+    "aspect":"去污|清洗|油污|油脂|污垢|清洁|油滴|detergency|cleaning|oily soil",
+    "support":"胶束|乳化|亲水|疏水|亲油|micelle|hydrophil|hydrophob|emulsif",
+    "offtopic":"润滑脂|润滑油|lubricat|lithium soap|calcium soap|soap thickener|soap[- ]grease plant",
+    "pages":[
+      {
+        "publisher":"伊利诺伊大学物理系","title":"为什么水洗不掉的油，肥皂却能洗掉",
+        "url":"https://van.physics.illinois.edu/ask/listing/465",
+        "anchors":["clean grease","hydrophilic part","hydrophobic part","can mix with oil","tiny clusters","micelle"],
+        "brief":"油与水很难混在一起，所以只用水很难洗去盘子上的油污。肥皂分子有两部分，一端亲水，另一端疏水、能和油混在一起。许多肥皂分子能在水中聚成叫作胶束的小团，亲水端朝外接触水，疏水端朝内。油污能留在这种小团内部，随水一起被带走。"
+      },
+      {
+        "publisher":"耶鲁大学","title":"肥皂分子的两端和胶束",
+        "url":"https://medicine.yale.edu/news-article/why-soap-works/",
+        "anchors":["hydrophilic head","hydrophobic tail","oils and fats","heads pointing outward","particles of dirt"],
+        "brief":"肥皂分子的头部容易和水结合，尾部避开水，更容易与油脂接触。在水中，既有单独活动的肥皂分子，也有许多分子聚成的胶束。胶束的头部朝外，尾部藏在里面。它们能把污垢颗粒包围起来，使其悬浮在水里，便于冲走。"
+      }
+    ]
+  }
+]

@@ -5,12 +5,19 @@ from agents import Planner,Researcher,Writer,Verifier,CopyEditor,Chief
 from provider import MODEL,Unavailable
 from tools import fetch, sensitive, numbers
 from repository import LIB
+from article import compose, markdown
 
 
 def run(key="",question="",reader="",length=150,mode="audit",live=False,
-        model=None,consent=False,excerpts=None,draft=None,limit=2,get=fetch,missing=(),observer=None):
+        model=None,consent=False,excerpts=None,draft=None,limit=2,get=fetch,missing=(),observer=None,snapshot=None,
+        rounds=0,supplement=False,revise_only=False,direct=False,allow_reference=False):
     if (model or live) and consent is not True:
         raise ValueError("请先核对并同意本轮发送范围。")
+    if mode=="article":
+        return compose(question, reader, length, excerpts, live=live, model=model,
+                       consent=consent, observer=observer, snapshot=snapshot,
+                       rounds=rounds, supplement=supplement, revise_only=revise_only,direct=direct,
+                       allow_reference=allow_reference)
     if mode not in ("audit","create","study") or type(limit)!=int or not 0<=limit<=2:
         raise ValueError("模式或退修上限无效。")
     if type(length)!=int or not 80<=length<=450:
@@ -110,6 +117,8 @@ def run(key="",question="",reader="",length=150,mode="audit",live=False,
 
 
 def export_md(r):
+    if r["mode"]=="article":
+        return markdown(r)
     tags=" · ".join((r["status"],r["model"],r["source"]))
     body=[f'# {r["task"]["title"]}',tags]
     if r["status"]!="核查通过":body.append("**待复核草稿，不能用作已核实的结论。**")
